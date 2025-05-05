@@ -48,6 +48,10 @@ export default function SkillsSection() {
         { name: "Supabase", level: 4 },
         { name: "Telegram API", level: 5 },
         { name: "Replit", level: 3 },
+        { name: "Bolt", level: 4 },
+        { name: "Lovable", level: 4 },
+        { name: "Make", level: 4 },
+        { name: "VSCode", level: 5 },
       ],
     },
     {
@@ -64,6 +68,7 @@ export default function SkillsSection() {
         { name: "Python", level: 4 },
         { name: "HTML", level: 5 },
         { name: "CSS", level: 4 },
+        { name: "JSON", level: 4 },
       ],
     },
   ];
