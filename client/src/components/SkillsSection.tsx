@@ -1,5 +1,3 @@
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
 type Skill = {
   name: string;
   level: number;
@@ -18,8 +16,6 @@ type SkillCategory = {
 };
 
 export default function SkillsSection() {
-  const [titleRef] = useScrollReveal<HTMLDivElement>();
-  const [skillsRef] = useScrollReveal<HTMLDivElement>();
 
   const skillCategories: SkillCategory[] = [
     {
@@ -35,6 +31,7 @@ export default function SkillsSection() {
         { name: "GPT", level: 5 },
         { name: "Claude", level: 4 },
         { name: "Gemini", level: 4 },
+        { name: "Machine Learning", level: 4 },
       ],
     },
     {
@@ -64,6 +61,7 @@ export default function SkillsSection() {
       borderClass: "hover:border-accent/50",
       skills: [
         { name: "JavaScript", level: 4 },
+        { name: "Python", level: 4 },
         { name: "HTML", level: 5 },
         { name: "CSS", level: 4 },
       ],
@@ -84,7 +82,7 @@ export default function SkillsSection() {
   return (
     <section id="competences" className="py-20 bg-[#121212]">
       <div className="container mx-auto px-4 md:px-6">
-        <div ref={titleRef} className="text-center mb-16 reveal">
+        <div className="text-center mb-16 reveal">
           <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4 inline-block relative gradient-border">
             Mes compétences
           </h2>
@@ -93,7 +91,7 @@ export default function SkillsSection() {
           </p>
         </div>
 
-        <div ref={skillsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
           {skillCategories.map((category, idx) => (
             <div
               key={idx}

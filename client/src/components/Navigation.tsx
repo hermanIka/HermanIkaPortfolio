@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import hermanImage from "@assets/herman ika.jfif";
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,9 +30,13 @@ export default function Navigation() {
             href="#accueil"
             className="text-2xl font-bold font-montserrat text-white flex items-center"
           >
-            <span className="mr-2 text-accent">
-              <i className="fas fa-code"></i>
-            </span>
+            <div className="relative w-10 h-10 mr-3 rounded-full overflow-hidden border-2 border-primary">
+              <img
+                src={hermanImage}
+                alt="Herman IKA"
+                className="w-full h-full object-cover"
+              />
+            </div>
             Herman<span className="text-primary">IKA</span>
           </a>
 
