@@ -1,14 +1,10 @@
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
 export default function AboutSection() {
-  const [aboutImageRef] = useScrollReveal<HTMLDivElement>();
-  const [aboutContentRef] = useScrollReveal<HTMLDivElement>();
 
   return (
     <section id="a-propos" className="py-20 bg-[#171923]">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center gap-12">
-          <div ref={aboutImageRef} className="md:w-2/5 reveal">
+          <div className="md:w-2/5 reveal">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
               <div className="relative">
@@ -21,7 +17,7 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div ref={aboutContentRef} className="md:w-3/5 reveal">
+          <div className="md:w-3/5 reveal">
             <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-6 inline-block relative gradient-border">
               À propos de moi
             </h2>
