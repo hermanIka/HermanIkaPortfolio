@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useToast } from "@/hooks/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -29,8 +28,12 @@ type ContactMethod = {
   link: string;
 };
 
+type EmailInfo = {
+  address: string;
+  description?: string;
+};
+
 export default function ContactSection() {
-  const [titleRef] = useScrollReveal<HTMLDivElement>();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -86,6 +89,21 @@ export default function ContactSection() {
     },
   ];
 
+  const emailAddresses: EmailInfo[] = [
+    {
+      address: "hermanIka@proron.me",
+      description: "Email professionnel principal"
+    },
+    {
+      address: "hermanika963@gmail.com",
+      description: "Gmail pour projets collaboratifs"
+    },
+    {
+      address: "mhikawolf@gmail.com",
+      description: "Contact alternatif"
+    }
+  ];
+
   async function onSubmit(values: ContactFormValues) {
     setIsSubmitting(true);
     try {
@@ -112,7 +130,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-20 bg-[#171923]">
       <div className="container mx-auto px-4 md:px-6">
-        <div ref={titleRef} className="text-center mb-16 reveal">
+        <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4 inline-block relative gradient-border">
             Contact
           </h2>
@@ -121,7 +139,7 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-12 reveal">
+        <div className="flex flex-col lg:flex-row gap-12">
           <div className="lg:w-1/2">
             <Form {...form}>
               <form
@@ -201,9 +219,33 @@ export default function ContactSection() {
                   Restons en contact
                 </h3>
 
-                <p className="text-gray-300 mb-8">
+                <p className="text-gray-300 mb-6">
                   Que vous ayez une question, une idée de projet ou simplement envie de discuter d'IA et d'automatisation, n'hésitez pas à me contacter.
                 </p>
+                
+                <div className="mb-8">
+                  <h4 className="text-xl font-medium mb-3 text-accent">Mes adresses email:</h4>
+                  <div className="space-y-4 mb-8 bg-[#141821] p-4 rounded-lg border border-gray-700">
+                    {emailAddresses.map((email, index) => (
+                      <div key={index} className="flex items-start">
+                        <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center mr-3">
+                          <i className="far fa-envelope text-accent"></i>
+                        </div>
+                        <div>
+                          <a 
+                            href={`mailto:${email.address}`} 
+                            className="text-white hover:text-accent transition-colors duration-300"
+                          >
+                            {email.address}
+                          </a>
+                          {email.description && (
+                            <span className="block text-gray-400 text-sm">{email.description}</span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
                 <div className="space-y-6 mb-8">
                   {contactMethods.map((method, index) => (

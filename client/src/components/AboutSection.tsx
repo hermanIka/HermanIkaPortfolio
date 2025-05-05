@@ -43,6 +43,24 @@ export default function AboutSection() {
                 développement digital."
               </p>
             </div>
+            <div className="mb-6">
+              <h3 className="text-xl font-medium mb-3 text-accent">Mes adresses email:</h3>
+              <ul className="space-y-2 text-gray-300">
+                <li className="flex items-center">
+                  <i className="far fa-envelope text-primary mr-3"></i>
+                  <a href="mailto:hermanIka@proron.me" className="hover:text-primary transition-colors">hermanIka@proron.me</a>
+                </li>
+                <li className="flex items-center">
+                  <i className="far fa-envelope text-primary mr-3"></i>
+                  <a href="mailto:hermanika963@gmail.com" className="hover:text-primary transition-colors">hermanika963@gmail.com</a>
+                </li>
+                <li className="flex items-center">
+                  <i className="far fa-envelope text-primary mr-3"></i>
+                  <a href="mailto:mhikawolf@gmail.com" className="hover:text-primary transition-colors">mhikawolf@gmail.com</a>
+                </li>
+              </ul>
+            </div>
+            
             <div className="flex space-x-4">
               <a
                 href="https://www.linkedin.com/in/herman-ika"
