@@ -1,3 +1,5 @@
+import heroImage from "@assets/herIKA.jpg";
+
 export default function HeroSection() {
   const scrollToSection = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -44,8 +46,8 @@ export default function HeroSection() {
             <div className="relative">
               <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-30"></div>
               <img
-                src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&q=80&w=500&h=500"
-                alt="Herman IKA"
+                src={heroImage}
+                alt="Herman IKA - Développeur IA"
                 className="relative rounded-2xl w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-[#171923]"
               />
             </div>
