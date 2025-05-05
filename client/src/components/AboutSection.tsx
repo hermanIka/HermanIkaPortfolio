@@ -13,7 +13,7 @@ export default function AboutSection() {
                 <img
                   src={pantheraImage}
                   alt="Mau-suta - Panthère noire, totem d'Herman IKA"
-                  className="rounded-xl shadow-2xl w-full h-auto object-contain bg-black"
+                  className="rounded-xl shadow-2xl w-1/2 h-auto object-contain bg-black mx-auto"
                 />
               </div>
             </div>
