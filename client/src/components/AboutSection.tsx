@@ -1,3 +1,5 @@
+import pantheraImage from "@assets/Mau-suta.png";
+
 export default function AboutSection() {
 
   return (
@@ -9,9 +11,9 @@ export default function AboutSection() {
               <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
               <div className="relative">
                 <img
-                  src="https://images.unsplash.com/photo-1546017738-74c7989dcd5c?auto=format&fit=crop&q=80&w=600&h=700"
-                  alt="Panthère noire, totem d'Herman IKA"
-                  className="rounded-xl shadow-2xl w-full h-auto object-cover"
+                  src={pantheraImage}
+                  alt="Mau-suta - Panthère noire, totem d'Herman IKA"
+                  className="rounded-xl shadow-2xl w-full h-auto object-contain bg-black"
                 />
               </div>
             </div>
