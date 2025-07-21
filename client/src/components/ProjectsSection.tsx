@@ -18,19 +18,19 @@ export default function ProjectsSection() {
   const projects = [
     {
       id: 1,
-      title: "Sanza - Plateforme FinTech",
-      description: "Solution complète de trading et gestion financière automatisée avec algorithmes IA pour l'analyse de marché et la prise de décision.",
+      title: "Sanza - Assistant Virtuel Générique",
+      description: "Assistant virtuel complet pour remplacer secrétaire et support client 24h/24. Déploiements Telegram & web avec prompts GPT personnalisés et voix ElevenLabs.",
       image: sanzaImg,
-      technologies: ["n8n", "API Trading", "IA Financière", "Webhooks"],
-      category: "FinTech"
+      technologies: ["n8n", "Supabase", "GPT", "ElevenLabs", "Telegram"],
+      category: "Assistant Virtuel"
     },
     {
       id: 2,
-      title: "SanzaCap - Gestion de Capital",
-      description: "Système avancé de gestion de portefeuille avec automatisation des stratégies d'investissement et monitoring en temps réel.",
+      title: "Sanza Immo - Version Immobilière",
+      description: "Version spécialisée immobilière avec collecte de leads automatisée, gestion de visites et dashboard pour agences. Interface Webflow/Lovable.",
       image: sanzaCapImg,
-      technologies: ["n8n", "API Marchés", "Analytics", "Notifications"],
-      category: "FinTech"
+      technologies: ["Webflow", "Lovable", "n8n", "Leads Management", "Dashboard"],
+      category: "Immobilier"
     },
     {
       id: 3,
@@ -130,7 +130,7 @@ export default function ProjectsSection() {
     }
   ];
 
-  const categories = ["Tous", "FinTech", "Chatbot IA", "Prospection B2B", "Santé", "Marketing Digital", "Automatisation", "Traitement de Documents", "Gestion de Leads", "Automatisation Email"];
+  const categories = ["Tous", "Assistant Virtuel", "Immobilier", "Chatbot IA", "Prospection B2B", "Santé", "Marketing Digital", "Automatisation", "Traitement de Documents", "Gestion de Leads", "Automatisation Email"];
 
   return (
     <section id="projets" className="py-20 bg-[#0F172A]">
