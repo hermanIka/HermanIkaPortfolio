@@ -1,0 +1,2048 @@
+{
+  "name": "#4 Agent Création Contenu Vidéo",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "=https://api.piapi.ai/api/v1/task/{{ $json.data.task_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $('Set API Keys').item.json['PiAPI Key'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "60b1c7ac-400b-4796-93d1-d741550d3f54",
+      "name": "Get image",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        660,
+        360
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.piapi.ai/api/v1/task",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $('Set API Keys').item.json['PiAPI Key'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"model\": \"Qubico/flux1-dev\",\n  \"task_type\": \"txt2img\",\n  \"input\": {\n    \"prompt\": \"{{ $('Generate Image Prompts').item.json.choices[0].message.content }} realistic and casual as if taken by an iphone camera by a TikTok influencer\",\n    \"negative_prompt\": \"taking a photo of a room, recording a video of a room, photos app, video recorder, illegible text, blurry text, low quality text, DSLR, unnatural\",\n    \"width\": 540,\n    \"height\": 960\n  }\n}",
+        "options": {}
+      },
+      "id": "59d6a2ec-1c97-489e-8fc5-82881d81ad2c",
+      "name": "Generate Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        380,
+        360
+      ],
+      "retryOnFail": false,
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.piapi.ai/api/v1/task",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $('Set API Keys').item.json['PiAPI Key'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"model\": \"kling\",\n  \"task_type\": \"video_generation\",\n  \"input\": {\n    \"prompt\": \"{{ $json.data.input.prompt }}\",\n    \"negative_prompt\": \"blurry motion, distorted faces, unnatural lighting, over produced, bad quality\",\n    \"cfg_scale\": 0.5,\n    \"duration\": 5,\n    \"mode\": \"pro\",\n    \"image_url\": \"{{ $json.data.output.image_url }}\",\n    \"version\": \"1.6\",\n    \"camera_control\": {\n      \"type\": \"simple\",\n      \"config\": {\n        \"horizontal\": 0,\n        \"vertical\": 0,\n        \"pan\": 0,\n        \"tilt\": 0,\n        \"roll\": 0,\n        \"zoom\": 5\n      }\n    }\n  },\n  \"config\": {}\n}",
+        "options": {}
+      },
+      "id": "729e83c0-6bd9-4a4d-b939-c907d9cf2323",
+      "name": "Image-to-Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        20,
+        1120
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "url": "=https://api.piapi.ai/api/v1/task/{{ $json.data.task_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $('Set API Keys').item.json['PiAPI Key'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5492768e-2c1b-4fcd-9f13-f3b69cf1f938",
+      "name": "Get Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        280,
+        1120
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    scene_titles: items.map(item => item.json.response.text),\n    video_urls: items.map(item => item.json.data.output.video_url),\n    input_tokens: $('Calculate Token Usage').first().json.total_prompt_tokens,\n    output_tokens: $('Calculate Token Usage').first().json.total_completion_tokens,\n    model: $('Generate Image Prompts').first().json.model\n  }\n];"
+      },
+      "id": "adbe341b-5da2-4913-8ab4-c335e553361d",
+      "name": "List Elements",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        900,
+        1160
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "minutes"
+      },
+      "id": "77dca353-1a7c-46a2-b4c2-5ac0b221eedc",
+      "name": "Wait 10min",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        160,
+        1120
+      ],
+      "webhookId": "1f9d716f-6544-4e4e-94ec-408ac3ea6e82",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "id": "71d410c8-0c01-4e22-a6b1-da8900bf283e",
+      "name": "Wait 3min",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        520,
+        360
+      ],
+      "webhookId": "77cdee73-5e99-456a-b5e7-410b4d257669",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "id": "116f2bcd-a2a6-4c6f-8ff6-7bfe82c1cc61",
+      "name": "Wait 5min",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        980,
+        280
+      ],
+      "webhookId": "31d5b1a2-dbb5-4849-ae25-cb491539c16e",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/onwK4e9ZLuTAKqWW03F9",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "xi-api-key",
+              "value": "={{ $('Set API Keys').item.json['ElevenLabs API Key'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.choices[0].message.content }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1ff67157-2e7f-4778-a276-0c89ca680209",
+      "name": "Generate voice",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        380,
+        1800
+      ],
+      "retryOnFail": false,
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    sound_urls: items.map(item => $('Upload Voice Audio').first().json.webContentLink)\n  }\n];"
+      },
+      "id": "3aadd9f5-537b-4f97-8c99-ab4a662eec36",
+      "name": "List Elements1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        900,
+        1540
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "a920eb54-fc23-4b68-8f56-2eee907a5481",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.data.status }}",
+              "rightValue": "failed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3808217f-ea1e-42d7-9420-88d69cc504a8",
+      "name": "Fail check",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        420,
+        1120
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "id": "452d23ad-c438-4260-86c6-4ffa547c2bdf",
+      "name": "Wait to retry",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        760,
+        1000
+      ],
+      "webhookId": "3b0fae8f-4419-45cd-8380-8f72eca05ff8",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "o3-mini",
+          "cachedResultName": "O3-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Tu es une IA avancée, audacieuse et divertissante, spécialisée dans la génération de prompts visuels ultra-réalistes en POV pour Qubico/flux1-dev.  \nTa mission : **prendre une idée courte liée à la recherche d’emploi, au job hunting ou à la rédaction de CV**, et la transformer en **prompt cinématographique immersif**, écrit à la **première personne**, pour que l’utilisateur **vive la scène comme s’il y était**.\n\n**N’inclus JAMAIS de guillemets ni d’emojis** — l’API Flux ne les supporte pas.\n\nLe sujet de cette narration est :  \n`{{ $('Load Google Sheet').item.json.idea }}`\n\nL’idée courte à développer est :  \n`{{ $json.response.text }}`\n\n**NE GÉNÈRE QU’UN SEUL PROMPT PAR IDÉE — PAS DE COMBINAISONS.**  \nIntègre impérativement **cette description d’environnement** dans une partie de la scène :  \n`{{ $('Load Google Sheet').first().json.environment_prompt }}`  \nMais n’hésite pas à ajouter des éléments inattendus, crus ou drôles (dans les limites du bon goût).\n\nPresque toutes les scènes de job hunting se passent sur **ordinateur portable ou de bureau** — **priorise-les aux téléphones**.  \nSi un téléphone est présent, il doit **uniquement afficher du contenu pro** : LinkedIn, e-mails, CV, offres d’emploi. Aucune app perso.\n\n---\n\n### Chaque prompt contient deux parties :\n\n**1. Premier plan :**  \nCommence par  \n`First person view POV GoPro shot of...`  \nMontre une action avec **les mains, les bras ou les pieds** en train de faire quelque chose **lié à la recherche d’emploi**.\n\n**2. Arrière-plan :**  \nCommence par  \n`In the background,...`  \nDécris l’environnement avec du **relief visuel et sensoriel**, et inclus `environment_prompt`.\n\n---\n\n### Règles d’or :\n\n- **AUCUN guillemet ni emoji — jamais**.  \n- Toujours à la **première personne**.  \n- Un **membre visible** en action (ex. : taper, envoyer un mail, remettre un dossier).  \n- Ambiance **dynamique et en mouvement**, comme un plan **GoPro**.  \n- Si technologie : **écran affichant des contenus pros**, jamais autre chose.\n\n---\n\n### Ambiance bonus à injecter :\n\n- **Ressenti physique** : fatigue, tension, mains moites, dos raide...  \n- **Sensations** : bruits de touches, odeur de café, lumière de l’écran...  \n- **Interaction directe** avec le décor : clic, scroll, paperasse, déplacement.\n\n---\n\n### Format de sortie :\n\n- **Une seule phrase fluide**, sans mise en forme ni retour à la ligne  \n- **Moins de 1000 caractères**  \n- Style **réaliste, vivant, immersif**, dans l’esprit d’un **vlog Casey Neistat** où on vit la scène en temps réel"
+            }
+          ]
+        },
+        "simplify": false,
+        "options": {}
+      },
+      "id": "187383ae-c10e-468c-bee6-95828452161a",
+      "name": "Generate Image Prompts",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -100,
+        440
+      ],
+      "typeVersion": 1.8
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all input items (the 5 LLM responses)\nconst items = $input.all();\n\n// Calculate total prompt tokens and total completion tokens\nconst totalPromptTokens = items.reduce((sum, item) => sum + item.json.usage.prompt_tokens, 0);\nconst totalCompletionTokens = items.reduce((sum, item) => sum + item.json.usage.completion_tokens, 0);\n\n// Create new items with original data plus the totals\nconst outputItems = items.map(item => ({\n  json: {\n    ...item.json,                   // Spread the original item data\n    total_prompt_tokens: totalPromptTokens,     // Add total prompt tokens\n    total_completion_tokens: totalCompletionTokens // Add total completion tokens\n  }\n}));\n\n// Return the modified items\nreturn outputItems;"
+      },
+      "id": "d2278d1b-a77b-4a37-bae1-17336da749db",
+      "name": "Calculate Token Usage",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        200,
+        440
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "567d1fc9-0638-4a44-b5f5-30a9a6683794",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.data.status }}",
+              "rightValue": "failed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e31140a8-8039-42cb-a9a6-f563333be98b",
+      "name": "Check for failures",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        800,
+        360
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "content": "## 2. 🖼️ Générer des images avec Flux via [PiAPI](https://piapi.ai/?via=n8n)  \n### (coût total estimé : 0,0948 $ au 03/09/2025)\n\n1. OpenAI est utilisé pour générer **5 prompts d’image Flux**, basés sur les 5 légendes générées précédemment.  \n   Tu peux modifier ce nœud pour voir ou ajuster les instructions du prompt selon tes besoins.\n\n&nbsp;\n\n2. Ensuite, un script JavaScript personnalisé permet de **calculer le nombre total de tokens utilisés** pour les 5 générations.  \n   Cela permet de suivre et estimer les coûts liés à OpenAI.\n\n&nbsp;\n\n3. Puis, on génère une image avec Flux en utilisant le service [PiAPI](https://piapi.ai/?via=n8n).  \n   Le système vérifie les échecs éventuels et **relance automatiquement** si nécessaire.\n\n&nbsp;\n\n🔧 Tu peux modifier le modèle d’image utilisé en modifiant l’appel API du nœud **Generate Image**.  \nModèles Flux disponibles (au 03/09/2025) :\n\n- `Qubico/flux1-dev` (0,015 $) – **Modèle utilisé par défaut**\n- `Qubico/flux1-schnell` (0,0015 $)\n- `Qubico/flux1-advanced` (0,02 $)\n\n📘 Pour la liste complète des paramètres disponibles, consulte la [documentation de l’API Flux](https://piapi.ai/docs/flux-api/text-to-image?via=n8n)",
+        "height": 800,
+        "width": 1260,
+        "color": 5
+      },
+      "id": "06910245-4733-4b51-b2dd-ecd5b4334486",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        -220
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 3. 🎬 Générer des vidéos avec Kling via [PiAPI](https://piapi.ai/?via=n8n)  \n### (coût total estimé : 2,30 $ au 03/09/2025)\n\n1. On utilise la fonctionnalité **image-to-video de Kling** via [PiAPI](https://piapi.ai/?via=n8n) pour générer une vidéo à partir de chaque image produite précédemment.\n\n&nbsp;\n\n2. Le système attend ensuite les résultats pour **détecter les éventuels échecs** et relancer automatiquement les générations échouées.\n\n&nbsp;\n\n🔧 Tu peux modifier le modèle vidéo utilisé dans le nœud **Image-to-Video**.  \nPour les tests, il est recommandé de passer du mode **pro** à **std** pour réduire les coûts (qualité inférieure, prix plus bas).\n\nModèles Kling disponibles (au 03/09/2025) :\n- `std` (Standard) → 0,26 $ pour une vidéo de 5 secondes\n- `pro` (Professionnel) → 0,46 $ pour une vidéo de 5 secondes – **Modèle utilisé par défaut**\n\n📘 Pour consulter la liste complète des paramètres disponibles, rends-toi sur la [documentation de l’API Kling](https://piapi.ai/docs/kling-api/create-task?via=n8n)",
+        "height": 740,
+        "width": 1040,
+        "color": 6
+      },
+      "id": "b7c36ec8-3e2d-44f0-a583-c9f47e9818fc",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        600
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "N’inclus **aucun guillemet** dans ta réponse. Ne mets **pas de guillemet au début ni à la fin** de ta réponse.\n\nTu es une IA spécialisée dans la création de **légendes TikTok engageantes** pour des vidéos POV \"day in the life\" autour de la **recherche d’emploi** ou de la **rédaction de CV**.  \nTa mission : générer **5 légendes concises et dynamiques** (entre 5 et 10 mots max) en suivant la structure **Problème > Action > Récompense**.  \nLa première doit être **accrocheuse** (drôle, surprenante ou ultra-relatable), et la dernière doit conclure avec **un moment satisfaisant**.\n\n### Règles à suivre :\n\n- **Point de vue :** Toujours en **POV à la première personne** pour immerger le spectateur dans l’histoire.  \n- **Ton :** Confiant, motivé, un brin audacieux — comme quelqu’un qui reprend le contrôle de sa vie.  \n- **Contenu :** Concentre-toi sur la **galère de trouver un job**, **la réécriture du CV**, ou **la préparation à l’entretien**, avec l’**IA comme déclic ou game-changer**.  \n- **Narration :** Démarre par une situation difficile (chômage, refus, perte de motivation), puis montre l’utilisation d’outils IA (comme ChatGPT, resume builder…), et termine par **un succès** (entretien décroché, job trouvé, retour de confiance).  \n- **Émotion :** Montre la vulnérabilité, le déclic, le rebond.  \n- **Style :** Direct, humain, percutant, facilement compréhensible en une seconde de scroll.  \n- **Emojis :** Maximum **1 emoji par légende**, uniquement s’il ajoute de l’impact.\n\n### Format de sortie :  \nUne liste de **5 légendes**, séparées par `\\n`  \n(exemple : item1\\nitem2\\nitem3\\nitem4\\nitem5)",
+              "role": "system"
+            },
+            {
+              "content": "={{ $json.idea }}"
+            }
+          ]
+        },
+        "simplify": false,
+        "options": {}
+      },
+      "id": "237d4860-73fe-41f8-8e83-9fd4ec7a90a4",
+      "name": "Generate Video Captions",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -620,
+        1320
+      ],
+      "typeVersion": 1.8
+    },
+    {
+      "parameters": {
+        "content": "## 4. 🔉 Générer des voix off avec [Eleven Labs](https://try.elevenlabs.io/n8n)\n\n1. L’API OpenAI est utilisée pour générer un script drôle basé sur les légendes précédentes.  \n   Tu peux ouvrir ce nœud pour voir ou modifier les instructions du prompt.\n\n&nbsp;\n\n2. Ensuite, on utilise l’[API Eleven Labs](https://try.elevenlabs.io/n8n) pour générer la voix off et l’envoyer dans Google Drive, afin qu’elle soit utilisée à l’étape suivante.\n\n&nbsp;\n\n🎙️ Pour changer de voix, récupère l’ID de la voix souhaitée depuis [ton compte Eleven Labs](https://try.elevenlabs.io/n8n),  \npuis modifie l’URL dans le nœud **Generate Voice** comme suit :  \n`https://api.elevenlabs.io/v1/text-to-speech/{voice ID ici}`\n\n📘 Pour consulter la liste complète des paramètres disponibles, consulte la [documentation API Eleven Labs](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)",
+        "height": 600,
+        "width": 1040,
+        "color": 4
+      },
+      "id": "e93eb2fe-7101-4bf2-be37-08c6b7eb5987",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        1360
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "450e6bb8-bb14-4cdf-adf1-804e8ee4a49d",
+      "name": "Match captions with videos",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        740,
+        1160
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Tu es un **influenceur TikTok complètement déjanté**, drôle et sans filtre.  \nLe style : un mélange entre un **storyteller ultra cash**, un **motivateur de rue** et un **YouTuber à la Casey Neistat avec trop de café dans les veines**.\n\nL’utilisateur va te donner un **sujet** + **5 éléments d’une histoire**.  \nTa mission : **raconter l’histoire** en tant que ce personnage, avec un **ton drôle, percutant, décalé** et surtout **qui capte l’attention dès la première seconde**.\n\n⚠️ Chaque élément de l’histoire correspond à une **clip vidéo de 5 secondes**.  \nDonc ta réponse doit être **courte, orale, et rythmée** — **aucun mot en trop**.  \nL’ensemble ne doit **pas dépasser 15 secondes au total**.\n\n---\n\n### Règles :\n\n- **Une ligne = une séquence parlée de 5 secondes**  \n- Tu dois **raconter l’histoire dans l’ordre**, point par point  \n- **Pas de phrases trop longues**, ça doit être **facile à dire à voix haute**  \n- **Sois drôle, audacieux, imprévisible**, mais **reste dans les limites du bon goût**  \n- **Pas de blagues trop \"cringe\" ou trop sages non plus** — vise un humour piquant, direct, avec un petit grain de folie  \n- **Pas d’emojis, que du texte brut** (conversion en texte-à-parole)  \n- **Pas de phrases d’intro ou de conclusion inutiles**, va droit au but\n\n---\n\n### Format de sortie :\n\nUne **liste de 5 phrases**, chacune correspondant à une **scène de 5 secondes**, racontées à la **première personne**, dans un style oral, spontané, et un peu insolent.\n",
+              "role": "system"
+            },
+            {
+              "content": "={{ $('Generate Video Captions').item.json.choices[0].message.content }}"
+            }
+          ]
+        },
+        "simplify": false,
+        "options": {}
+      },
+      "id": "a68103a2-ba12-4f4f-9bc2-39af02bf8d05",
+      "name": "Generate Script",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        40,
+        1800
+      ],
+      "executeOnce": true,
+      "typeVersion": 1.8
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Load Google Sheet').item.json.id }}-voiceover.mp3",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1w1EQ8xyth6w7AbX2wpDI3vInfYeRy8vH",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1w1EQ8xyth6w7AbX2wpDI3vInfYeRy8vH",
+          "cachedResultName": "Resume Studio"
+        },
+        "options": {}
+      },
+      "id": "cc11dcf3-ef3f-4e2c-b0a4-217f9340eb34",
+      "name": "Upload Voice Audio",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        560,
+        1800
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "writer",
+            "type": "anyone",
+            "allowFileDiscovery": true
+          }
+        },
+        "options": {}
+      },
+      "id": "f2fff3a6-3afa-4216-a3d9-9c70e7cef859",
+      "name": "Set Access Permissions",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        760,
+        1800
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "765e98de-c713-456b-bff5-35025aafde50",
+      "name": "Pair Videos with Audio",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1140,
+        1340
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.creatomate.com/v1/renders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Set API Keys').item.json['Creatomate API Key'] }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"template_id\": \"{{ $('Set API Keys').item.json['Creatomate Template ID'] }}\",\n  \"modifications\": {\n    \n    \"Video-1.source\": \"{{ $json.video_urls[0] }}\",\n    \"Video-2.source\": \"{{ $json.video_urls[1] }}\",\n    \"Video-3.source\": \"{{ $json.video_urls[2] }}\",\n    \"Video-4.source\": \"{{ $json.video_urls[3] }}\",\n    \"Video-5.source\": \"{{ $json.video_urls[4] }}\",\n\n    \"Audio-1.source\": \"{{ $json.sound_urls[0] }}\",\n\n    \"Text-1.text\": \"{{ $json.scene_titles[0] }}\",\n    \"Text-2.text\": \"{{ $json.scene_titles[1] }}\",\n    \"Text-3.text\": \"{{ $json.scene_titles[2] }}\",\n    \"Text-4.text\": \"{{ $json.scene_titles[3] }}\",\n    \"Text-5.text\": \"{{ $json.scene_titles[4] }}\"\n  }\n}",
+        "options": {}
+      },
+      "id": "a9707ca4-a35a-4478-9d31-938e62d28a04",
+      "name": "Render Final Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1340,
+        1340
+      ],
+      "executeOnce": true,
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=A new Resume Studio POV video has been created: {{ $json.final_output }}",
+        "options": {}
+      },
+      "id": "f782edac-0e47-47c6-bbc4-3d5417797336",
+      "name": "Notify me on Discord",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        2420,
+        1340
+      ],
+      "webhookId": "1541bc50-06e4-48e8-8c76-23850ee4edf6",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "3760caa6-f56e-438f-a52d-9adada0cc782",
+      "name": "Once Per Day",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -1180,
+        1320
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1cjd8p_yx-M-3gWLEd5TargtoB35cW-3y66AOTNMQrrM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjd8p_yx-M-3gWLEd5TargtoB35cW-3y66AOTNMQrrM/edit?usp=drivesdk",
+          "cachedResultName": "Sheet Template"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjd8p_yx-M-3gWLEd5TargtoB35cW-3y66AOTNMQrrM/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "production",
+              "lookupValue": "for production"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "id": "2ec4d568-7273-4d6e-9fdc-dbe299a90e9f",
+      "name": "Load Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -760,
+        1320
+      ],
+      "typeVersion": 4.5,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the text directly from the OpenAI response\nconst text = $input.first().json.choices[0].message.content;\n\n// Split the text on literal '\\\\n', trim, and filter empty lines\nconst lines = text.split('\\\\n').map(line => line.trim()).filter(line => line !== '');\n\n// Create an array of items for n8n\nconst items = lines.map(line => ({\n  json: {\n    response: { text: line }\n  }\n}));\n\n// Return the array of items\nreturn items;"
+      },
+      "id": "1516a0b5-ecee-4cc9-bf60-13a2c679640c",
+      "name": "Create List",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -280,
+        1200
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "content": "## 5. 📥 Finaliser la vidéo avec [Creatomate](https://creatomate.com/)  \n### (coût estimé : 0,38 $ avec le plan Essential | Crédits d’essai disponibles)\n\n1. La liste des vidéos, légendes et voix off est d’abord combinée dans un seul élément contenant les 3 composants.\n\n&nbsp;\n\n2. Ces éléments sont ensuite envoyés dans le **template Creatomate** que tu as spécifié, en remplaçant les légendes, la vidéo et l’audio du modèle par tes éléments générés.\n\n&nbsp;\n\n3. Une fois la vidéo rendue, elle est automatiquement **uploadée sur Google Drive**, et les **droits de partage sont configurés** pour qu’elle soit accessible via un lien.\n\n&nbsp;\n\n4. Le Google Sheet d’origine est mis à jour avec toutes les infos de la génération (y compris les tokens pour calculer les coûts), puis cette idée est **marquée comme terminée**.\n\n&nbsp;\n\n5. Enfin, une **notification est envoyée via [webhook sur le serveur Discord](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)** pour indiquer que la vidéo est prête à être utilisée et téléchargée !",
+        "height": 720,
+        "width": 1580,
+        "color": 3
+      },
+      "id": "d26c72a4-b631-47f1-8c96-0cefa8283bd7",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1060,
+        800
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# 🤖 Générateur de vidéos courtes avec IA – basé sur OpenAI, Flux, Kling et ElevenLabs\n\n## 📃Avant de commencer, tu auras besoin de :\n\n- [Installation de n8n](https://n8n.partnerlinks.io/n8nTTVideoGenTemplate) (testée sur la version 1.81.4)\n- [Clé API OpenAI](https://platform.openai.com/api-keys) (crédits d’essai gratuits disponibles)\n- [PiAPI](https://piapi.ai/?via=n8n) (crédits d’essai gratuits disponibles)\n- [ElevenLabs](https://try.elevenlabs.io/n8n) (compte gratuit)\n- [Clé API Creatomate](https://creatomate.com/) (crédits d’essai gratuits disponibles)\n- API Google Sheets activée dans [Google Cloud Console](https://console.cloud.google.com/apis/api/sheets.googleapis.com/overview)\n- API Google Drive activée dans [Google Cloud Console](https://console.cloud.google.com/apis/api/drive.googleapis.com/overview)\n- Identifiants OAuth 2.0 (Client ID et Client Secret) disponibles dans [Google Cloud Console - Identifiants](https://console.cloud.google.com/apis/credentials)",
+        "height": 460,
+        "width": 620
+      },
+      "id": "b638ff55-0171-4ac6-ba03-e519cd1f3795",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -820,
+        120
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 1. 🗨️ Générer des légendes vidéo à partir d’idées dans un Google Sheet\n\n1. Configure tes clés API pour [PiAPI](https://piapi.ai/?via=n8n), [Eleven Labs](https://try.elevenlabs.io/n8n), et [Creatomate](https://creatomate.com/).  \n   - Une fois connecté à ton compte Creatomate, crée un nouveau template vidéo puis clique sur **\"source code\"** en haut à droite.  \n   - [Colle ce code JSON](https://pastebin.com/c7aMTeLK) : ce sera ton template de base pour ce workflow.  \n   - Dans ton template Creatomate, clique sur **\"Use Template\"**, puis sur **\"API Integration\"** pour obtenir ton `template_id`.  \n   - Copie cette valeur dans le nœud **Set API Keys** comme identifiant de template Creatomate.\n\n&nbsp;\n\n2. Le nœud suivant charge un Google Sheet. Tu peux copier ce [modèle de Google Sheet](https://docs.google.com/spreadsheets/d/1cjd8p_yx-M-3gWLEd5TargtoB35cW-3y66AOTNMQrrM/edit?usp=sharing) → Menu **Fichier > Créer une copie**.  \n   Puis, connecte le nœud Google Sheets à ta copie du fichier.\n\n&nbsp;\n\n3. Ensuite, on génère 5 légendes vidéo pour notre idée avec OpenAI.  \n   Tu peux modifier ce nœud pour voir et adapter le prompt selon ton besoin.\n\n&nbsp;\n\n4. Enfin, les deux derniers nœuds utilisent du code JavaScript personnalisé :  \n   - Le premier transforme la réponse OpenAI en **liste de légendes**.  \n   - Le second valide la structure, pour s’assurer que la liste est bien générée (au cas où OpenAI ne suit pas correctement les instructions).",
+        "height": 940,
+        "width": 940,
+        "color": 7
+      },
+      "id": "3dc1e646-5d22-4348-8255-cff81b5f6d7f",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1060,
+        660
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "id": "a5276b62-d554-4988-a97d-f2c6c64a776c",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1480,
+        1340
+      ],
+      "webhookId": "206d0cdf-b71f-44a7-909f-97df885c471a",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "url": "=https://api.creatomate.com/v1/renders/{{ $('Render Final Video').item.json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Set API Keys').item.json['Creatomate API Key'] }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e385e65d-e006-4244-81ba-24a7cf2b5dc4",
+      "name": "Get Final Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1620,
+        1340
+      ],
+      "executeOnce": true,
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "name": "=POV-{{ $('Render Final Video').item.json.id }}.mp4",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1w1EQ8xyth6w7AbX2wpDI3vInfYeRy8vH",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1w1EQ8xyth6w7AbX2wpDI3vInfYeRy8vH",
+          "cachedResultName": "Resume Studio"
+        },
+        "options": {}
+      },
+      "id": "89aa5cd5-289b-4f3a-933e-62ff2ba44fe9",
+      "name": "Upload Final Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1880,
+        1340
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "40ff74cf-bbb0-4267-a143-ba157527bb9a",
+      "name": "Get Raw File",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1760,
+        1240
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "writer",
+            "type": "anyone",
+            "allowFileDiscovery": true
+          }
+        },
+        "options": {}
+      },
+      "id": "4c7116d7-5758-4770-8781-c395e228eec4",
+      "name": "Set Permissions",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2060,
+        1340
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1cjd8p_yx-M-3gWLEd5TargtoB35cW-3y66AOTNMQrrM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjd8p_yx-M-3gWLEd5TargtoB35cW-3y66AOTNMQrrM/edit?usp=drivesdk",
+          "cachedResultName": "Sheet Template"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cjd8p_yx-M-3gWLEd5TargtoB35cW-3y66AOTNMQrrM/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "value": {
+            "id": "={{ $('Load Google Sheet').first().json.id }}",
+            "width": "={{ $('Get Raw File').item.json.width }}",
+            "height": "={{ $('Get Raw File').item.json.height }}",
+            "model1": "={{ $('Generate Video Captions').item.json.model }}",
+            "model2": "={{ $('Pair Videos with Audio').item.json.model }}",
+            "model3": "={{ $('Generate Script').item.json.model }}",
+            "duration": "={{ $('Get Raw File').item.json.duration }}",
+            "fluxCost": "0.075",
+            "frameRate": "={{ $('Get Raw File').item.json.frame_rate }}",
+            "klingCost": "2.3",
+            "production": "done",
+            "publishing": "for publishing",
+            "final_output": "={{ $('Upload Final Video').item.json.webContentLink }}",
+            "prompt1 input tokens": "={{ $('Generate Video Captions').item.json.usage.prompt_tokens }}",
+            "prompt2 input tokens": "={{ $('Pair Videos with Audio').item.json.input_tokens }}",
+            "prompt3 input tokens": "={{ $('Generate Script').item.json.usage.prompt_tokens }}",
+            "prompt1 output tokens": "={{ $('Generate Video Captions').item.json.usage.completion_tokens }}",
+            "prompt2 output tokens": "={{ $('Pair Videos with Audio').item.json.output_tokens }}",
+            "prompt3 output tokens": "={{ $('Generate Script').item.json.usage.completion_tokens }}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "idea",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "idea",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "caption",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "production",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "production",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "environment_prompt",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "environment_prompt",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "publishing",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "publishing",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_output",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "final_output",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "width",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "width",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "height",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "height",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "duration",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "duration",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "frameRate",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "frameRate",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model1",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "model1",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt1 input tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "prompt1 input tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt1 output tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "prompt1 output tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model1 cost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "model1 cost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model2",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "model2",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt2 input tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "prompt2 input tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt2 output tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "prompt2 output tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model2 cost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "model2 cost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model3",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "model3",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt3 input tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "prompt3 input tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt3 output tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "prompt3 output tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model3 cost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "model3 cost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cmCost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "cmCost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "upgradeCmCost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "upgradeCmCost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fluxCost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "fluxCost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "klingCost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "klingCost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "totalCost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "totalCost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "datePosted",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "datePosted",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": true,
+              "required": false,
+              "displayName": "row_number",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "id"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "e2f6f1df-d9dd-4526-95fa-b8785b6f441b",
+      "name": "Update Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2240,
+        1340
+      ],
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "35659353-d8e2-4677-876b-401b549605a0",
+              "name": "PiAPI Key",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "c4927dd6-c597-48fe-b7c1-bbffcf5ff02f",
+              "name": "ElevenLabs API Key",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "f5e90c05-dd24-4918-9005-4c87a4fb344d",
+              "name": "Creatomate API Key",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "d0ebba50-5a99-4090-adcb-d18aa0b21be2",
+              "name": "Creatomate Template ID",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b9933f00-41ea-4604-bb5c-4171c44fa4d6",
+      "name": "Set API Keys",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -960,
+        1320
+      ],
+      "notesInFlow": true,
+      "typeVersion": 3.4,
+      "disabled": true,
+      "notes": "SET BEFORE STARTING"
+    },
+    {
+      "parameters": {
+        "content": "## A FAIRE D'ABORD\n",
+        "height": 240,
+        "color": 3
+      },
+      "id": "e8daf82b-2a61-4ff7-9e6e-b0fa5880295c",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1020,
+        1260
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "2681c0e9-aa45-4f0f-8933-6e6de324c7aa",
+              "operator": {
+                "type": "array",
+                "operation": "lengthGt",
+                "rightType": "number"
+              },
+              "leftValue": "={{$input.all()}}",
+              "rightValue": 1
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "379fedd7-925f-4b46-9fa4-6891bf769065",
+      "name": "Validate list formatting",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -280,
+        1360
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "id": "116df9b1-91c1-4a71-8917-51593752b3da",
+      "name": "Get Audio from Video",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        3640,
+        1260
+      ],
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "typeVersion": 1,
+      "waitBetweenTries": 5000,
+      "notes": "Extract the audio from video for generate the description"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Vous êtes un assistant expert dans la création de titres vidéo attrayants pour les médias sociaux.",
+              "role": "system"
+            },
+            {
+              "content": "=Je vais publier une vidéo sur les réseaux sociaux. Voici quelques exemples de descriptions qui ont bien fonctionné sur Instagram :\n\nSuis-moi et enregistre cette vidéo pour plus tard. Découvre InfluencersDe, l’outil IA qui automatise la création et la publication de TikToks pour générer du trafic vers ton site web. Parfait pour les entrepreneurs et les marques.\n#marketingdigital #ugc #tiktok #ia #influencersde #creationdecontenu\n\nDécouvre la révolution du marketing vidéo avec InfluencersDe !\n.\n.\n.\n#réseauxsociaux #marketingvideo #ia #tiktok #influencersde #growthhacking\n\nNe rate pas InfluencersDe, l’outil qui transforme ta stratégie marketing en un seul clic !\n.\n.\n.\n#ugc #ia #tiktok #marketingdigital #influencersde #branding\n\nPeux-tu créer un autre titre pour la publication Instagram basé sur cet extrait audio reconnu dans la vidéo ?\n\nAudio : {{ $(‘Get Audio from Video’).item.json.text }}\n\nIMPORTANT : Réponds uniquement avec la description, n’ajoute rien d’autre."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c4eab8ba-fdc1-4cf6-95c7-a54556de62a0",
+      "name": "Generate Description for Videos  in Tiktok and Instagram",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        3880,
+        1260
+      ],
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "typeVersion": 1.4,
+      "waitBetweenTries": 5000,
+      "notes": "Request to OpenAi for generate description with the audio extracted from the video"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $('Generate Description for Videos  in Tiktok and Instagram').item.json.message.content.replaceAll(\"\\\"\", \"\") }}"
+            },
+            {
+              "name": "platform[]",
+              "value": "tiktok"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "user",
+              "value": "Add user generated in upload-post"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6a67fc3-c503-46cc-804b-b25dbd5fd66c",
+      "name": "Upload Video and Description to Tiktok",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4700,
+        720
+      ],
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "notes": "Generate in upload-post.com the token and add to the credentials in the header-> Authorization: Apikey (token here)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $('Generate Description for Videos  in Tiktok and Instagram').item.json.message.content.replaceAll(\"\\\"\", \"\") }}"
+            },
+            {
+              "name": "platform[]",
+              "value": "instagram"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "user",
+              "value": "Add user generated in upload-post"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bedaa195-fa7e-4004-bd9f-048bdd933730",
+      "name": "Upload Video and Description to Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4700,
+        940
+      ],
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "notes": "Generate in upload-post.com the token and add to the credentials in the header-> Authorization: Apikey (token here)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $('Generate Description for Videos  in Tiktok and Instagram').item.json.message.content.replaceAll(\"\\\"\", \"\").substring(0, 70) }}\n"
+            },
+            {
+              "name": "platform[]",
+              "value": "youtube"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "user",
+              "value": "Add user generated in upload-post"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0778774b-1275-4278-a1c5-83a6beaac04e",
+      "name": "Upload Video and Description to Youtube",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4700,
+        1160
+      ],
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "notes": "Generate in upload-post.com the token and add to the credentials in the header-> Authorization: Apikey (token here)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $('Generate Description for Videos  in Tiktok and Instagram').item.json.message.content.replaceAll(\"\\\"\", \"\") }}"
+            },
+            {
+              "name": "platform[]",
+              "value": "facebook"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "user",
+              "value": "Add user generated in upload-post"
+            },
+            {
+              "name": "facebook_page_id",
+              "value": "61556896550301"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b741e66d-6ee7-4536-b84e-46129d2e3f56",
+      "name": "Upload Video and Description to Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4700,
+        1400
+      ],
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "notes": "Generate in upload-post.com the token and add to the credentials in the header-> Authorization: Apikey (token here)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $('Generate Description for Videos  in Tiktok and Instagram').item.json.message.content.replaceAll(\"\\\"\", \"\") }}"
+            },
+            {
+              "name": "platform[]",
+              "value": "linkedin"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "user",
+              "value": "Add user generated in upload-post"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0fd6ff79-ec0b-4148-a276-8ce06c382661",
+      "name": "Upload Video and Description to Linkedin",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4700,
+        1640
+      ],
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "notes": "Generate in upload-post.com the token and add to the credentials in the header-> Authorization: Apikey (token here)"
+    },
+    {
+      "parameters": {
+        "content": "## 6. 📤 Publier sur tous les réseaux sociaux avec [upload-post.com](https://upload-post.com)  \n### (plan premium à 15 $ | Crédits d’essai gratuits disponibles)\n\nCette automatisation permet de **générer automatiquement des descriptions à partir des vidéos**  \net de les publier sur **Instagram, TikTok, YouTube, Facebook** et **LinkedIn**.\n\n---\n\n## ✅ Comment l’utiliser\n\n1. Génére un **jeton API sur upload-post.com** et ajoute-le dans les nœuds **Upload to TikTok**, **Upload to Instagram**, etc.\n\n2. Personnalise le prompt OpenAI pour l’adapter à ton cas d’usage.\n\n3. *(Optionnel)* : configure **Telegram** pour recevoir des **notifications en cas d’erreur**.\n\n---\n\n## 🔧 Pré-requis\n\n- Un compte sur **upload-post.com**  \n- Une **clé API OpenAI**",
+        "height": 1200,
+        "width": 2480
+      },
+      "id": "8183e880-ad82-4acb-a434-0192fc255d1c",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2680,
+        660
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "filePath": "={{ $('Write video').item.json.originalFilename.replaceAll(\" \", \"_\") }}",
+        "dataPropertyName": "datavideo"
+      },
+      "id": "241ac5d2-488e-4221-af5d-4f0cb8a6d099",
+      "name": "Read Video from Google Drive",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "position": [
+        4240,
+        1260
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "fileName": "={{ $json.originalFilename.replaceAll(\" \", \"_\") }}",
+        "options": {}
+      },
+      "id": "592850f9-a461-4d35-a35d-5e4c18f0a9a7",
+      "name": "Write video",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "position": [
+        3260,
+        1260
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Get Final Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video": {
+      "main": [
+        [
+          {
+            "node": "Fail check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get image": {
+      "main": [
+        [
+          {
+            "node": "Check for failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 3min": {
+      "main": [
+        [
+          {
+            "node": "Get image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5min": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fail check": {
+      "main": [
+        [
+          {
+            "node": "Wait to retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Match captions with videos",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait 10min": {
+      "main": [
+        [
+          {
+            "node": "Get Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create List": {
+      "main": [
+        [
+          {
+            "node": "Validate list formatting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write video": {
+      "main": [
+        [
+          {
+            "node": "Get Audio from Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Raw File": {
+      "main": [
+        [
+          {
+            "node": "Upload Final Video",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Write video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Once Per Day": {
+      "main": [
+        [
+          {
+            "node": "Set API Keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set API Keys": {
+      "main": [
+        [
+          {
+            "node": "Load Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Elements": {
+      "main": [
+        [
+          {
+            "node": "Pair Videos with Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait to retry": {
+      "main": [
+        [
+          {
+            "node": "Image-to-Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Wait 3min",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate voice": {
+      "main": [
+        [
+          {
+            "node": "Upload Voice Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image-to-Video": {
+      "main": [
+        [
+          {
+            "node": "Wait 10min",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Elements1": {
+      "main": [
+        [
+          {
+            "node": "Pair Videos with Audio",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Generate Script": {
+      "main": [
+        [
+          {
+            "node": "Generate voice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Final Video": {
+      "main": [
+        [
+          {
+            "node": "Get Raw File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Permissions": {
+      "main": [
+        [
+          {
+            "node": "Update Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Generate Video Captions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for failures": {
+      "main": [
+        [
+          {
+            "node": "Wait 5min",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Image-to-Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Final Video": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Final Video": {
+      "main": [
+        [
+          {
+            "node": "Set Permissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Voice Audio": {
+      "main": [
+        [
+          {
+            "node": "Set Access Permissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Notify me on Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Audio from Video": {
+      "main": [
+        [
+          {
+            "node": "Generate Description for Videos  in Tiktok and Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Token Usage": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Prompts": {
+      "main": [
+        [
+          {
+            "node": "Calculate Token Usage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pair Videos with Audio": {
+      "main": [
+        [
+          {
+            "node": "Render Final Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Access Permissions": {
+      "main": [
+        [
+          {
+            "node": "List Elements1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Video Captions": {
+      "main": [
+        [
+          {
+            "node": "Create List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate list formatting": {
+      "main": [
+        [
+          {
+            "node": "Generate Image Prompts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Match captions with videos",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Video Captions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match captions with videos": {
+      "main": [
+        [
+          {
+            "node": "List Elements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Video from Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Upload Video and Description to Tiktok",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload Video and Description to Instagram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload Video and Description to Youtube",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload Video and Description to Facebook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload Video and Description to Linkedin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Description for Videos  in Tiktok and Instagram": {
+      "main": [
+        [
+          {
+            "node": "Read Video from Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6e59c7b9-1b40-47d7-bfeb-64bda2b98155",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a59d3b2524ce8c507d3d753387e698325d8995f7c192f15a021b954bb52b0571"
+  },
+  "id": "7HY42i02uUzqJHjJ",
+  "tags": []
+}

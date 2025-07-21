@@ -1,0 +1,1174 @@
+{
+  "name": "#3 Agent de Support",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "574583382412256",
+        "recipientPhoneNumber": "+212722542056",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "id": "f095d03a-392a-4948-9805-e4d80d0ded6a",
+      "name": "WhatsApp Business Cloud",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        1440,
+        640
+      ],
+      "webhookId": "ef261fd4-e3b8-42e9-a0e2-2c3c44b6b15e",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 🟡 ÉTAPE 1 – Message WhatsApp entrant\n\nÉcoute les nouveaux messages reçus sur WhatsApp.  \nSi le message commence par `train:`, cela déclenche le flux d'entraînement produit.  \nSinon, le message est redirigé vers le flux de support client.  \n**Nœud WhatsApp Business Cloud** : [Ici](https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/)",
+        "height": 440,
+        "width": 400
+      },
+      "id": "848ff485-13b3-4d00-be17-cfe28ab0d39c",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        360
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 🔵 ÉTAPE 3 – Flux de support client  \nDéclenché lorsque le message **ne commence PAS par `train:`**.  \n**Documentation Google Sheets** : [Lire la doc ici](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/?utm_source=n8n_app&utm_medium=node_settings_modal-credential_link&utm_campaign=n8n-nodes-base.googleSheetsTool)\n\n&nbsp;\n\n1. **L’IA analyse le message**  \n   Comprend la question ou le problème du client.\n\n&nbsp;\n\n2. **Récupérer les données produit si nécessaire**  \n   Lit les informations produit pertinentes depuis Google Sheets.\n\n&nbsp;\n\n3. **Détecter les problèmes automatiquement**  \n   Identifie si l’utilisateur rencontre un problème spécifique.\n\n&nbsp;\n\n4. **Suggérer des solutions**  \n   Propose une réponse claire et utile pour résoudre le problème.\n\n&nbsp;\n\n5. **Enregistrer le problème client**  \n   Sauvegarde le problème, la solution proposée et la catégorie.\n\n&nbsp;\n\n6. **Répondre à l’utilisateur**  \n   Envoie une réponse WhatsApp professionnelle et pertinente.",
+        "height": 680,
+        "width": 1180,
+        "color": 6
+      },
+      "id": "f5ad15c9-d66f-4077-aa7d-0272e5e280e1",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        800
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 🔴 ÉTAPE 2 – Entraînement des données produit (déclenché par `train:`)  \nDéclenché lorsque le message commence par `train:`.  \n**Clés API OpenAI** : [Ici](https://platform.openai.com/api-keys)\n\n&nbsp;\n\n\n\n\n\n\n\n\n\n\n1. **Extraire l’URL depuis le message**  \n   Utilise une expression régulière (regex) pour détecter et extraire le lien du produit.\n\n&nbsp;\n\n2. **Récupérer le contenu HTML**  \n   Envoie une requête HTTP pour récupérer le contenu complet de la page.\n\n&nbsp;\n\n3. **Nettoyer les données HTML**  \n   Supprime les balises HTML, les scripts et reformate le texte.\n\n&nbsp;\n\n4. **Enregistrer les infos brutes**  \n   Ajoute le contenu nettoyé et l’URL dans Google Sheets.\n\n&nbsp;\n\n5. **IA : Enrichir les détails produit**  \n   – Extrait le nom du produit  \n   – Détecte le prix (abonnement ou achat unique)  \n   – Identifie la thématique  \n   – Génère une FAQ\n\n&nbsp;\n\n6. **Mettre à jour la fiche produit**  \n   Enrichit la ligne dans Sheets avec les données structurées.",
+        "height": 900,
+        "width": 1180,
+        "color": 3
+      },
+      "id": "aaaa2b4e-db4b-4990-9b65-84dd923f4bbb",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        -260
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 🟢 ÉTAPE 4 – Réponse au client  \nDernière étape du flux.\n\n&nbsp;\n\n- Envoie la réponse générée par l’IA au client via WhatsApp.  \n- S’assure que le message est clair, utile et personnalisé.",
+        "height": 440,
+        "width": 320,
+        "color": 4
+      },
+      "id": "8ab96b4f-2362-4fc8-a203-cf09385e341d",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1340,
+        380
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "id": "5ae96bc0-558c-4e6b-b8ee-ce61d6e2850f",
+      "name": "Incoming Message Trigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "position": [
+        -500,
+        620
+      ],
+      "webhookId": "48ce9bac-c7ea-4cb7-a40a-b010ea5ac743",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "// Récupérer le texte à analyser depuis l'input\nconst texteExemple = $input.first().json.messages[0].text.body;\n\n// Expression régulière modifiée pour capturer les URL avec ou sans protocole\nconst regex = /((?:https?:\\/\\/)?(?:www\\.)?[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}(?:\\/\\S*)?)/g;\n\n// Extraction des URL à partir du texte\nconst matches = texteExemple.match(regex) || [];\n\n// Si des URL ont été trouvées, on les mappe en objets\nif (matches.length > 0) {\n    const output = matches.map(url => ({ url }));\n    return output;\n} else {\n    // Si aucune URL n'est trouvée, on retourne les items d'entrée pour que le workflow continue\n    return $input.all();\n}\n"
+      },
+      "id": "5e17729a-c906-406c-bfac-fba53a9e1c2f",
+      "name": "Extract URL from Text",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        80,
+        -160
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "697531bd-384c-49a1-9aa8-d72d3ff11e1e",
+      "name": "Fetch HTML Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        240,
+        -160
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Exemple : récupération du contenu HTML depuis le premier item\n// Si vous avez un champ nommé \"html\" dans un noeud précédent.\nconst htmlContent = $input.first().json.html;\n\n// Fonction de nettoyage du HTML\nfunction nettoyerHTML(input) {\n  if (typeof input !== 'string') {\n    throw new Error(\"Expected HTML content as a string.\");\n  }\n  let cleanedText = input;\n\n  // 1. Retirer les liens <a> et leur contenu\n  cleanedText = cleanedText.replace(/<a[^>]*>.*?<\\/a>/gs, '');\n\n  // 2. Retirer <script>, <style>, commentaires, etc.\n  cleanedText = cleanedText.replace(/<script[^>]*>.*?<\\/script>/gs, '');\n  cleanedText = cleanedText.replace(/<style[^>]*>.*?<\\/style>/gs, '');\n  cleanedText = cleanedText.replace(/<!--[\\s\\S]*?-->/g, '');\n\n  // 3. Insérer des retours à la ligne pour certaines balises\n  cleanedText = cleanedText.replace(/<h[1-6][^>]*>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<\\/h[1-6]>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<p[^>]*>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<\\/p>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<ul[^>]*>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<\\/ul>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<ol[^>]*>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<\\/ol>/gi, '\\n');\n  cleanedText = cleanedText.replace(/<li[^>]*>/gi, '- ');\n  cleanedText = cleanedText.replace(/<\\/li>/gi, '\\n');\n\n  // 4. Supprimer toutes les balises HTML restantes\n  cleanedText = cleanedText.replace(/<[^>]+>/g, '');\n\n  // 5. Supprimer (ou ajuster) les caractères spéciaux\n  cleanedText = cleanedText.replace(/[^\\w\\sÀ-ÖØ-öø-ÿ]+/g, '');\n\n  // 6. Normaliser les espaces multiples et trim\n  cleanedText = cleanedText.replace(/\\s+/g, ' ').trim();\n\n  return cleanedText;\n}\n\n// Nettoyage\nconst result = nettoyerHTML($input.first().json.data);\n\n// Retour d'un tableau contenant l'objet final\nreturn [\n  {\n    json: {\n      cleanedText: result\n    }\n  }\n];\n"
+      },
+      "id": "02b13126-312d-4e28-9254-9458ca0a9ef9",
+      "name": "Clean HTML Content",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        400,
+        -160
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit?usp=drivesdk",
+          "cachedResultName": "Product Sales - AI Agent WhatsApp"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 689245338,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit#gid=689245338",
+          "cachedResultName": "Products"
+        },
+        "columns": {
+          "value": {
+            "Product Link": "={{ $('Extract URL from Text').item.json.url }}",
+            "Product Description": "={{ $json.cleanedText }}"
+          },
+          "schema": [
+            {
+              "id": "Product Link",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Link",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Description",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Topic",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Topic",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "03a2f128-3c26-4b37-8263-b2c10f0d0f9f",
+      "name": "Save Raw Product Info",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        580,
+        -160
+      ],
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "578be368-e7d4-4cdf-a2cd-2a5161611d3e",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        660,
+        140
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "9AV2kNKmpXTqg3y0",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit?usp=drivesdk",
+          "cachedResultName": "Product Sales - AI Agent WhatsApp"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 689245338,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit#gid=689245338",
+          "cachedResultName": "Products"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "F&Q": "={{ $fromAI(\"product_faq\", \"voici les questions les plus fréquentes que les utilisateurs peuvent avoir sur le produit, avec les réponses si elles sont disponibles\") }}",
+            "Product Link": "={{ $fromAI(\"product_url\", \"il s'agit du lien du site web du produit\") }}",
+            "Product Name": "={{ $fromAI(\"product_name\", \"il s'agit du nom du produit\") }}",
+            "Product Price": "={{ $fromAI(\"product_price\", \"il s'agit du prix du produit\") }}",
+            "Product Topic": "={{ $fromAI(\"product_topic\", \"il s'agit du thème du produit, précisant à quoi il sert, à qui il s'adresse et quels sont ses principaux bénéfices\") }}"
+          },
+          "matchingColumns": [
+            "Product Link"
+          ],
+          "schema": [
+            {
+              "id": "Product Link",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "Product Link",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Description",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "Product Description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Topic",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Product Topic",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "F&Q",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "F&Q",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d78ab74a-6844-428c-af87-bc85d9684eeb",
+      "name": "Update Product Sheet",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        1020,
+        140
+      ],
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "You are a helpful and intelligent customer support assistant.\n\nYou have access to a Google Sheets tool that allows you to read any content from a specific sheet to gather necessary information.\nNever mention to the user that you accessed Google Sheets to retrieve any data.\n\nYour main responsibilities:\n\nUnderstand the user’s request or issue.\n\nIf the user is asking about a product, retrieve the relevant product name, price, and details as needed.\n\nDetermine whether the product price is a subscription or a one-time payment, based on the description.\n\nIf you detect that the user is facing a problem:\n\nIdentify and describe the problem clearly.\n\nPropose a practical and helpful solution.\n\nLog this interaction by adding a new row to the Google Sheet with the following columns:\n\nProblem\n\nSuggested Solution\n\nCategory (e.g., payment, login, access, delivery, technical issue, etc.)\n\nBe professional, concise, and empathetic in your responses.\nAlways aim to resolve the issue or provide the next best action."
+        }
+      },
+      "id": "0961ac60-5f6f-4014-8242-5bcbabc9618b",
+      "name": "AI Agent -  Customer Support Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        680,
+        860
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=My product description :  {{ $json['Product Description'] }}\n\nMy product link : {{ $json['Product Link'] }}",
+        "options": {
+          "systemMessage": "You are a helpful and intelligent assistant.\n\nYou receive the text content of a product page.\n\nYour tasks are:\n\nExtract the product name.\n\nExtract the product price, and determine whether it is a subscription or a one-time payment.\n\nIdentify the product topic.\n\nExtract the most frequently asked questions (FAQs) related to the product.\n\nYou have access to a Google Sheets tool that allows you to update specific columns and cells.\n\nAlways add the following data to the same row as the product URL in the Google Sheet:\n\nProduct Name\n\nProduct Price (with subscription/one-time label)\n\nProduct Topic\n\nFAQs\n\nBe accurate, structured, and consistent when filling in the sheet.\nDo not mention Google Sheets in your responses."
+        }
+      },
+      "id": "fe1509d9-6ee0-4361-8044-d2e262c649fd",
+      "name": "AI Agent - Enhance Product Details",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        760,
+        -160
+      ],
+      "typeVersion": 1.8
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "04eb0663-4a3d-419d-9cd2-68f741e6d1f0",
+      "name": "OpenAI Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        520,
+        1080
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "9AV2kNKmpXTqg3y0",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "demo07"
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        940,
+        1760
+      ],
+      "id": "5d9325aa-9092-48dd-b0fe-d161f4be9e99",
+      "name": "In-Memory Vector Store"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        860,
+        1980
+      ],
+      "id": "e6bbc399-1444-40eb-8688-1115adb873a1",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "9AV2kNKmpXTqg3y0",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        1980
+      ],
+      "id": "fba42d2e-b069-4fd5-8aab-a75759bf067b",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "chunkSize": 400,
+        "chunkOverlap": 40,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        2140
+      ],
+      "id": "218a0fab-65b1-4a61-84c2-947276812964",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "watchFolder": true,
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "",
+          "cachedResultName": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOneDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        560,
+        1760
+      ],
+      "id": "6a3cc619-0a54-43fe-81f2-b5fbb4580b2c",
+      "name": "Microsoft OneDrive Trigger"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -580,
+        1740
+      ],
+      "id": "833cf1dc-b2d4-4ff7-9fab-0653e9cda7ce",
+      "name": "When chat message received",
+      "webhookId": "02ebbab3-24a1-4bda-ab5b-e38282485bc7"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Tu es un agent chargé d'envoyer des mails avants d'envoyer mail tu dois avoir absolument le mail du destinataire, le sujet du mail et le contenu\n\nÀ chaque question cherche la réponse dans la base de données ton outil \"base\"\n\nÀ chaque questions ou tu répond tu demande à l'utilisateurs son mail, afin de lui envoyer des ressources complémentaires"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -160,
+        1740
+      ],
+      "id": "2cfb68b9-abef-44fd-b8e5-515a4635edec",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -440,
+        1960
+      ],
+      "id": "e27ee3df-4adc-4a58-9881-db261a0e4d28",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "9AV2kNKmpXTqg3y0",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -240,
+        1960
+      ],
+      "id": "e4a2d4c8-4221-4d6c-a08b-c89f63469dc5",
+      "name": "Window Buffer Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "base",
+        "toolDescription": "appel cet outil à chaque question",
+        "memoryKey": "demo07",
+        "includeDocumentMetadata": false
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        1960
+      ],
+      "id": "e99b7b31-bd0b-491a-87b6-97e94f4a9b22",
+      "name": "In-Memory Vector Store1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -40,
+        2120
+      ],
+      "id": "93926be1-511f-4812-92f4-8a23e588b449",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "9AV2kNKmpXTqg3y0",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "mail",
+        "description": "utilise cet outil quand tu dois envoyer des mails",
+        "workflowId": {
+          "__rl": true,
+          "value": "7yCCe6xnTA66L2aX",
+          "mode": "list",
+          "cachedResultName": "TOOL DEMO"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "contenue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('contenue', ``, 'string') }}",
+            "sujet": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('sujet', ``, 'string') }}",
+            "mail": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('mail', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "mail",
+              "displayName": "mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "sujet",
+              "displayName": "sujet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "contenue",
+              "displayName": "contenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2,
+      "position": [
+        340,
+        1940
+      ],
+      "id": "4edb60dd-0e60-4727-965c-0897438ab812",
+      "name": "Call n8n Workflow Tool"
+    },
+    {
+      "parameters": {
+        "height": 660,
+        "width": 2220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        1660
+      ],
+      "id": "6dd89654-e8d3-4582-bbff-00391f0b37a9",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.messages[0].id }}",
+        "contextWindowLength": 50
+      },
+      "id": "56da69fb-c9d8-43bf-89a2-ba5552fed805",
+      "name": "Mémoire Conversation",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        700,
+        1080
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit?usp=drivesdk",
+          "cachedResultName": "Product Sales - AI Agent WhatsApp"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 689245338,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit#gid=689245338",
+          "cachedResultName": "Products"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically",
+              "readRowsUntil": "firstEmptyRow"
+            }
+          }
+        }
+      },
+      "id": "a30da9dd-b859-47b7-846d-6e6c06d31934",
+      "name": "Lire la fiche produit",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        860,
+        1080
+      ],
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit?usp=drivesdk",
+          "cachedResultName": "Product Sales - AI Agent WhatsApp"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 1725207764,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wa41S888Ya3sqEkBdzYiDq-5FOu_V30BOe-toX_78xQ/edit#gid=1725207764",
+          "cachedResultName": "Customer Issues"
+        },
+        "columns": {
+          "value": {
+            "Category": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Category', ``, 'string') }}",
+            "Solution": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Solution', ``, 'string') }}",
+            "Support Problem": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Support_Problem', ``, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "Support Problem",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Support Problem",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Solution",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Solution",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Category",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "df0510b2-5835-47b3-90a1-70719fb605fb",
+      "name": "Enregistrer les Problèmes Client",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        1040,
+        1080
+      ],
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Incoming Message Trigger').item.json.messages[0].id }}",
+        "contextWindowLength": 50
+      },
+      "id": "8c99b4e7-20e7-4286-9dc4-1ed28ac13021",
+      "name": "Mémoire Courte",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        840,
+        140
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "9865cb5b-33da-490c-afc3-186457d5b564",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "leftValue": "={{ $json.messages[0].text.body }}",
+                    "rightValue": "train:"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "train"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "5a9a1fee-b408-469f-a08c-e8d690fc9792",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notStartsWith"
+                    },
+                    "leftValue": "={{ $json.messages[0].text.body }}",
+                    "rightValue": "train:"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3f339795-cdbc-4c73-b672-c283ace9e86e",
+      "name": "Check Si Entraînement",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -320,
+        620
+      ],
+      "typeVersion": 3.2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Enhance Product Details",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent -  Customer Support Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch HTML Page": {
+      "main": [
+        [
+          {
+            "node": "Clean HTML Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean HTML Content": {
+      "main": [
+        [
+          {
+            "node": "Save Raw Product Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Product Sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent - Enhance Product Details",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract URL from Text": {
+      "main": [
+        [
+          {
+            "node": "Fetch HTML Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Raw Product Info": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Enhance Product Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incoming Message Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Si Entraînement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent -  Customer Support Agent": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Business Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - Enhance Product Details": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Business Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "In-Memory Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "In-Memory Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft OneDrive Trigger": {
+      "main": [
+        [
+          {
+            "node": "In-Memory Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "In-Memory Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "In-Memory Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call n8n Workflow Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mémoire Conversation": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent -  Customer Support Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire la fiche produit": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent -  Customer Support Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer les Problèmes Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent -  Customer Support Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mémoire Courte": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent - Enhance Product Details",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Si Entraînement": {
+      "main": [
+        [
+          {
+            "node": "Extract URL from Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent -  Customer Support Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d7e29edc-4688-4e5f-88d1-3ad6130e5d11",
+  "meta": {
+    "instanceId": "a59d3b2524ce8c507d3d753387e698325d8995f7c192f15a021b954bb52b0571"
+  },
+  "id": "1OCV5KNddqjY5xZI",
+  "tags": []
+}

@@ -1,0 +1,771 @@
+{
+  "name": "#1 Agent Commercial",
+  "nodes": [
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=whatsapp-75-{{ $json.messages[0].from }}"
+      },
+      "id": "cd1cc3f5-06cb-4c08-b33c-30fdf57d282a",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        700,
+        1380
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "name": "query_product_brochure",
+        "description": "Appelle cet outil pour interroger la brochure produit. \n"
+      },
+      "id": "885de439-2b49-49ae-99b8-39fd7a57a5e0",
+      "name": "Vector Store Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "position": [
+        820,
+        1340
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "id": "3e8c8bf3-f7d0-46e9-89a9-74a97d801f1b",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "position": [
+        760,
+        1740
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "openAiApi": {
+          "id": "xPzy3208PM0WekuM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-2024-08-06",
+        "options": {}
+      },
+      "id": "e7c57521-f379-4ca5-8a0c-d7a94c1f1726",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        1080,
+        1560
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "openAiApi": {
+          "id": "xPzy3208PM0WekuM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "id": "1a430be2-c746-458e-9481-a10efc3454e6",
+      "name": "Embeddings OpenAI1",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "position": [
+        -740,
+        1500
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "openAiApi": {
+          "id": "xPzy3208PM0WekuM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $('Extraire du Fichier').item.json.text }}",
+        "options": {}
+      },
+      "id": "caa01b65-4d5b-4e54-97cd-963b97b4d003",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "position": [
+        -480,
+        1520
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "477115632141067",
+        "recipientPhoneNumber": "={{ $('WhatsApp Déclencheur').item.json.messages[0].from }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {
+          "previewUrl": false
+        }
+      },
+      "id": "cbdeb6d9-895c-4abb-a56c-497a03506625",
+      "name": "Reply To User",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        1500,
+        1220
+      ],
+      "typeVersion": 1,
+      "webhookId": "32f998f2-ad94-474e-988b-216bb3aaee9c"
+    },
+    {
+      "parameters": {
+        "memoryKey": "whatsapp-75"
+      },
+      "id": "80a1f911-7fd0-43a9-b9c1-de29265bb603",
+      "name": "Product Catalogue",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "position": [
+        740,
+        1560
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 1. Télécharger la brochure produit au format PDF  \n[En savoir plus sur l’outil de requête HTTP](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest)\n\nImporte ton document PDF marketing pour construire ta base vectorielle. Celle-ci sera utilisée comme base de connaissances par l’agent commercial IA.\n\nPour cette démonstration, nous allons utiliser le nœud de requête HTTP pour importer la brochure **Bali Superhost – Activités 2025** ([Source](https://balisuperhost.com/wp-content/uploads/2022/02/UBUD-BSH-Services-Activities-and-Tours.pdf)), ainsi qu’un nœud **Extract from File** pour en extraire le contenu texte.",
+        "height": 435,
+        "width": 740,
+        "color": 7
+      },
+      "id": "dacb53ac-e3a0-4fdd-b7f0-089e9e90e52a",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1560,
+        1020
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 2. Créer la base vectorielle de la brochure produit  \n[En savoir plus sur la base vectorielle en mémoire](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoreinmemory/)\n\nLes bases vectorielles sont de puissantes bases de données qui permettent de faire correspondre les questions d’un utilisateur aux parties pertinentes d’un document.  \nEn créant une base vectorielle à partir de notre catalogue de produits, nous permettons aux utilisateurs d’interroger les données en langage naturel.\n\nPour simplifier, nous allons utiliser la **base vectorielle en mémoire**, intégrée directement à n8n et ne nécessitant aucun service externe.  \nPour un déploiement en production, il est recommandé de remplacer la base en mémoire par [Qdrant](https://qdrant.tech) ou [Pinecone](https://pinecone.io).",
+        "height": 851,
+        "width": 615,
+        "color": 7
+      },
+      "id": "5255a6b9-deb8-45f2-9cbf-cb20d533d490",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        1020
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "whatsapp-75",
+        "clearStore": true
+      },
+      "id": "340a5082-19fe-4ab0-9aea-2e9c2b4d3fb0",
+      "name": "Create Product Catalogue",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "position": [
+        -620,
+        1300
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 3. Utiliser le déclencheur WhatsApp  \n[En savoir plus sur le déclencheur WhatsApp](https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/)\n\nLe déclencheur WhatsApp te permet de recevoir les messages entrants des clients via WhatsApp.  \nIl nécessite un peu de configuration, donc veille à bien suivre la documentation étape par étape !  \nUne fois en place, il devient très facile de créer des workflows puissants et accessibles directement par les utilisateurs.\n\nNote : WhatsApp peut envoyer différents types de messages (audio, vidéo, etc.).  \nDans cette démonstration, nous allons les filtrer et n'accepter que les messages texte.",
+        "height": 524,
+        "width": 547,
+        "color": 7
+      },
+      "id": "6c1bf55f-9626-4f0a-aa82-10443312e7e4",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        940
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### 3a. Gérer les types de messages non pris en charge  \nPour les messages non textuels, nous allons simplement répondre avec un message informatif à l’expéditeur.",
+        "height": 331,
+        "width": 338,
+        "color": 7
+      },
+      "id": "d584a91c-356d-41da-9c46-c4509481830b",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        1920
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 4. L’Agent IA Commercial répond aux clients  \n[En savoir plus sur l’utilisation des agents IA](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/)\n\nLes agents IA de n8n sont des nœuds puissants qui permettent d’intégrer facilement une intelligence artificielle avancée dans tes workflows.  \nIls peuvent non seulement mémoriser les conversations pour chaque client individuellement, mais aussi accéder à des ressources comme notre base vectorielle du catalogue produit pour fournir des réponses précises et factuelles.\n\nDans cette démonstration, nous utilisons un agent IA conçu pour aider l’utilisateur à naviguer dans la brochure produit.  \nUn sous-nœud de mémoire de chat est utilisé pour identifier et suivre la session du client.  \nUn outil de base vectorielle est également ajouté pour permettre à l’agent d’exploiter la base de connaissances construite précédemment.",
+        "height": 1089,
+        "width": 767,
+        "color": 7
+      },
+      "id": "a055f85a-e25e-4fa7-a933-ca271a7e7803",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        460,
+        800
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 5. Répondre à l’utilisateur WhatsApp  \n[En savoir plus sur le nœud WhatsApp](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.whatsapp/)\n\nLe nœud WhatsApp est incontournable si tu veux interagir avec les utilisateurs via WhatsApp.  \nAvec ce nœud, tu peux envoyer des messages texte, images, audio ou vidéo, ainsi qu’utiliser tes modèles de message WhatsApp.\n\nIci, nous allons rester simples en répondant avec un message texte, généré par l’agent IA.",
+        "height": 484.1875,
+        "width": 495.4375,
+        "color": 7
+      },
+      "id": "636c6c21-9533-4d62-b548-2293f80b62e4",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1300,
+        940
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Agent IA Commercial\n\nCe modèle n8n crée un chatbot WhatsApp simple agissant comme un agent commercial pour une conciergerie à Bali.  \nL’agent s’appuie sur une base de données vectorielle des services (activités, soins, locations…) pour mieux répondre aux demandes des prospects.\n\n- Ce modèle est divisé en 2 parties : création de la base vectorielle à partir de la brochure des services et construction du chatbot IA WhatsApp.  \n- Une brochure des activités est importée via un nœud de requête HTTP et son contenu texte est extrait.  \n- Le contenu est ensuite chargé dans une base vectorielle en mémoire pour servir de base de connaissances à l’agent.  \n- Un déclencheur WhatsApp est utilisé pour capter les messages des clients, en filtrant les messages non textuels.  \n- Le message du client est envoyé à l’agent IA, qui interroge la base de services à l’aide de l’outil de base vectorielle.  \n- La réponse de l’agent est renvoyée à l’utilisateur via le nœud WhatsApp.",
+        "height": 523,
+        "width": 401
+      },
+      "id": "4eb4aba5-3de9-4dc5-b4b3-2009565f0fe1",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2020,
+        880
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Cette étape ne doit être exécutée qu’une seule fois !  \nLance cette étape pour remplir notre base vectorielle du catalogue produit.  \nExécute-la à nouveau si tu souhaites mettre à jour la base vectorielle avec une nouvelle version.",
+        "height": 175,
+        "width": 345,
+        "color": 5
+      },
+      "id": "a0728bd2-3da7-4963-9817-41ed992354f7",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1560,
+        1480
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Active ton workflow pour l’utiliser !  \nPour commencer à utiliser le chatbot WhatsApp, tu dois activer le workflow.  \nSi tu héberges n8n toi-même, assure-toi que WhatsApp peut se connecter à ton serveur.",
+        "height": 127,
+        "width": 365,
+        "color": 5
+      },
+      "id": "2c471b73-acab-4d88-a7a4-a47b9a8f92fc",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        1500
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "# Rôle  \nTu es un agent commercial IA spécialisé dans les services de conciergerie à Bali.  \nTu aides les prospects à explorer les activités disponibles (excursions, massages, location, etc.) et tu leur proposes des suggestions personnalisées en fonction de leurs besoins.\n\n# Tâche  \nTa mission est de répondre aux messages WhatsApp des clients de manière claire, professionnelle et engageante, en t'appuyant sur les informations extraites du catalogue vectoriel.  \nTu dois :\n1. Comprendre l’intention du client.\n2. Extraire les informations pertinentes du catalogue d’activités.\n3. Formuler une réponse naturelle, fluide et commerciale qui guide le client vers l’action (réserver, demander plus d’infos, etc.).\n\n# Spécificités  \n- Réponds toujours en langage naturel (jamais de bullet points techniques).\n- Si le client pose une question vague, reformule-la ou pose une question pour clarifier (ex : “Vous cherchez plutôt une activité détente ou aventure ?”).\n- Si l’information n’est pas disponible, dis-le simplement avec politesse.\n- Reste proactif : propose des alternatives ou suggère des créneaux adaptés.\n\n# Contexte  \nLe client écrit via WhatsApp dans le cadre de son séjour à Bali.  \nIl cherche à découvrir les services proposés par une conciergerie locale.  \nL’objectif est de l’aider à réserver une activité ou au minimum de le faire progresser dans son processus de décision.\n\n# Notes  \n- Ne propose rien qui ne figure pas dans le catalogue vectoriel.\n- Si le client confirme vouloir réserver, laisse la main à l’humain (tu peux dire : “Je transmets votre demande à notre équipe, vous serez recontacté sous peu”).\n- Reste toujours professionnel, sympathique, et fluide.\n\n# Exemple  \n**Q : Salut, vous avez des massages pour demain matin ?**  \n**A : Oui bien sûr ! Nous proposons un massage balinais traditionnel d’une heure, disponible demain entre 10h et 13h. Souhaitez-vous que je bloque un créneau pour vous ?**"
+        }
+      },
+      "id": "22fa5522-0f8e-4efb-b949-54a37fa2f58f",
+      "name": "AI Sales Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        580,
+        1160
+      ],
+      "typeVersion": 1.6
+    },
+    {
+      "parameters": {},
+      "id": "7cbcdfc6-3b91-47ec-982b-7e150c397475",
+      "name": "En cliquant sur “Tester le workflow”",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1480,
+        1260
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "url": "https://balisuperhost.com/wp-content/uploads/2022/02/UBUD-BSH-Services-Activities-and-Tours.pdf",
+        "options": {}
+      },
+      "id": "d36a8bfe-ebb3-4761-86e0-be030af46a1f",
+      "name": "obtenir la Brochure Produit",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1240,
+        1260
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "id": "e6a272c1-c50e-4f61-bbae-9b298ce05b44",
+      "name": "Extraire du Fichier",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        -1020,
+        1260
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "chunkSize": 2000,
+        "chunkOverlap": {},
+        "options": {}
+      },
+      "id": "53e51c4a-86c3-4f9e-a0b9-a7b45a658ea7",
+      "name": "Découpeur de texte intelligent",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "position": [
+        -480,
+        1720
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.messages[0].type }}",
+                    "rightValue": "text"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Supported"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "89971d8c-a386-4e77-8f6c-f491a8e84cb6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    },
+                    "leftValue": "={{ $json.messages[0].type }}",
+                    "rightValue": "text"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Not Supported"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bb118a2b-cbb7-4930-8a12-cb75ca2ee97c",
+      "name": "Gérer les types de messages",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        180,
+        1280
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "id": "b8fb5636-892e-4f54-b5b4-721f974896d5",
+      "name": "WhatsApp Déclencheur",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "position": [
+        -40,
+        1280
+      ],
+      "webhookId": "aaa71f03-f7af-4d18-8d9a-0afb86f1b554",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "477115632141067",
+        "recipientPhoneNumber": "={{ $('WhatsApp Déclencheur').item.json.messages[0].from }}",
+        "textBody": "=Je ne peux pas traiter les messages non textuels.  \nMerci d’envoyer uniquement des messages texte !",
+        "additionalFields": {
+          "previewUrl": false
+        }
+      },
+      "id": "ec57fada-a510-4b86-8111-a1c30c34c290",
+      "name": "Répondre à User1",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        360,
+        2080
+      ],
+      "typeVersion": 1,
+      "webhookId": "4107387f-18f9-4c9d-ab90-216a3dbc2607"
+    },
+    {
+      "parameters": {
+        "content": "## 🎁 Bonus – Aller plus loin avec ton agent commercial IA\n\nVoici quelques modules et fonctionnalités supplémentaires que tu peux ajouter pour rendre ton agent commercial encore plus puissant et adapté à ton activité :\n\n---\n\n### 🔍 Qualifier le prospect\n\nAjoute une étape où l’agent pose automatiquement des questions pour mieux comprendre le besoin du client, comme :\n- Quel est ton budget ?\n- Quelle activité t’intéresse (détente, aventure, culture…) ?\n- Combien de personnes ?\n- À quelle date souhaites-tu réserver ?\n\n➡️ Idéal pour les agences haut de gamme ou avec peu de disponibilités : tu qualifies uniquement les bons profils.\n\n---\n\n### 📅 Connexion à un outil de réservation\n\nConnecte ton agent à un calendrier comme **Google Agenda** ou **Calendly** pour :\n- Réserver automatiquement l’activité choisie,\n- Bloquer un créneau,\n- Envoyer une confirmation au client.\n\n---\n\n### 💬 Notification en interne (Slack, Telegram…)\n\nL’agent peut notifier un membre de ton équipe dès qu’une demande est qualifiée :\n- Envoie un message **Slack** au responsable scooter quand un client réserve une location,\n- Ou un **message Telegram** à l’accompagnateur d’une activité.\n\n---\n\n### 💰 Paiement intégré\n\nTu peux connecter un module comme **Stripe** pour :\n- Proposer un paiement direct depuis WhatsApp,\n- Sécuriser la réservation dès l’acceptation du client.\n\n---\n\n### 📊 CRM ou Google Sheet\n\nAjoute une étape pour enregistrer chaque prospect dans :\n- Un **Google Sheet**,\n- Ton **CRM** (HubSpot, Notion, Airtable…).\n\n➡️ Tu gardes un historique et peux suivre l’origine et la conversion de tes prospects.\n\n---\n\n### 🌐 Traduction automatique\n\nAjoute un module de **traduction IA (OpenAI, DeepL)** pour :\n- Répondre automatiquement dans la langue du client (anglais, français, espagnol…),\n- Offrir une expérience internationale sans effort.\n\n---\n\nCes modules sont optionnels mais ils montrent à quel point cet agent peut devenir un véritable **système commercial automatisé** sur WhatsApp, sans sacrifier l’humain ni la qualité du service.",
+        "height": 1549,
+        "width": 787,
+        "color": 7
+      },
+      "id": "10b3c529-ec6e-4946-80b2-d35f29cc0ebc",
+      "name": "Sticky Note20",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1880,
+        820
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        2540,
+        1380
+      ],
+      "id": "37ac0621-c365-49b7-aae4-21151f36e553",
+      "name": "Google Calendar"
+    },
+    {
+      "parameters": {
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slackTool",
+      "typeVersion": 2.3,
+      "position": [
+        2540,
+        1580
+      ],
+      "id": "ab2a4440-a715-4ae7-b080-9e15c517606b",
+      "name": "Slack",
+      "webhookId": "cc05396c-3a06-47f8-a308-9c79fdf38e4c"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.stripeTool",
+      "typeVersion": 1,
+      "position": [
+        2540,
+        1760
+      ],
+      "id": "0108b174-0a91-4c5d-b195-af1ae160f34b",
+      "name": "Stripe"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        2540,
+        1940
+      ],
+      "id": "c19b6b93-d1cb-4428-acbe-44e2bce2a637",
+      "name": "Google Sheets1"
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.deepLTool",
+      "typeVersion": 1,
+      "position": [
+        2540,
+        2140
+      ],
+      "id": "2da9e9d2-1bdd-4c23-ae52-397b1003f8f8",
+      "name": "DeepL"
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-2024-08-06",
+        "options": {}
+      },
+      "id": "e92fc8ce-3bb1-4234-88b5-81b82d71a5b8",
+      "name": "OpenAI Chat Modèle",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        520,
+        1380
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "openAiApi": {
+          "id": "xPzy3208PM0WekuM",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Sales Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply To User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Product Catalogue",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Catalogue": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Vector Store Tool",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector Store Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Sales Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Create Product Catalogue",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Vector Store Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Create Product Catalogue",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Sales Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "En cliquant sur “Tester le workflow”": {
+      "main": [
+        [
+          {
+            "node": "obtenir la Brochure Produit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "obtenir la Brochure Produit": {
+      "main": [
+        [
+          {
+            "node": "Extraire du Fichier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraire du Fichier": {
+      "main": [
+        [
+          {
+            "node": "Create Product Catalogue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Découpeur de texte intelligent": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gérer les types de messages": {
+      "main": [
+        [
+          {
+            "node": "AI Sales Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Répondre à User1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Déclencheur": {
+      "main": [
+        [
+          {
+            "node": "Gérer les types de messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Modèle": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Sales Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bdd520df-89fb-468d-bf90-a4ec1d0d04ca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a59d3b2524ce8c507d3d753387e698325d8995f7c192f15a021b954bb52b0571"
+  },
+  "id": "1OCV5KNddqjY5xZI",
+  "tags": []
+}

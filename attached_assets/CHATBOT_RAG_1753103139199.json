@@ -1,0 +1,328 @@
+{
+  "name": "CHATBOT RAG",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Tu reponds aux questions e utilisant la dase de données vectorielle que tu sa comme outil",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        -620,
+        -220
+      ],
+      "id": "06036e4b-5baf-469d-9d5b-d9fad46ea7f9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -760,
+        0
+      ],
+      "id": "9ae75ef5-d732-4011-9e0c-b874e3b1b25c",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "m83UJcDXTQe56F6G",
+          "name": "Nathan_pro"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -620,
+        0
+      ],
+      "id": "23c64670-60e3-4eb1-87ee-dd7037ca6bbc",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "Nathan_por",
+        "toolDescription": "La base de connaissance du chatbot ",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.1,
+      "position": [
+        -460,
+        20
+      ],
+      "id": "6731ad77-0d3f-48ca-9339-2ea2b3a18d60",
+      "name": "Base_de_connaissance",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ITmnnmrC7nOAqWMY",
+          "name": "Nathan_pro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -100,
+        -220
+      ],
+      "id": "15e69c79-1b9b-40fa-a992-97821d218eea",
+      "name": "Google Drive",
+      "credentials": {
+        "googleApi": {
+          "id": "Qq2wwrGTg7PV0leA",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.1,
+      "position": [
+        120,
+        -220
+      ],
+      "id": "45d02d98-7976-4687-a507-e37da964f650",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ITmnnmrC7nOAqWMY",
+          "name": "Nathan_pro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        100,
+        -20
+      ],
+      "id": "55944895-17bd-40f8-84ef-f2ce88a99bbf",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "m83UJcDXTQe56F6G",
+          "name": "Nathan_pro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -20
+      ],
+      "id": "1956964b-bd1a-4d0f-959f-8d5eb8108529",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        280,
+        120
+      ],
+      "id": "0c5b2382-fc87-4a6c-b453-dde604ac51ec",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -380,
+        180
+      ],
+      "id": "5c6a0b4a-e24b-424e-9484-a82d43dd9040",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "m83UJcDXTQe56F6G",
+          "name": "Nathan_pro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "28e69e40-e2a8-4ebf-964e-013e891e70d7",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -860,
+        -220
+      ],
+      "id": "c5c432b1-1577-4b1a-b56d-38930c991d21",
+      "name": "Webhook",
+      "webhookId": "28e69e40-e2a8-4ebf-964e-013e891e70d7"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Base_de_connaissance": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Base_de_connaissance",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bd9acbd5-31b5-4699-ae95-e28a28f6e148",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cf2a4b2a84a80736810e42f4ba7c872458e1b3201b3738eb571c7fda9d2688bf"
+  },
+  "id": "gAF9uAsk3yL33M4m",
+  "tags": []
+}

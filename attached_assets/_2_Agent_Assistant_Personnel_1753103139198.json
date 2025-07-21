@@ -1,0 +1,367 @@
+{
+  "name": "#2 Agent Assistant Personnel",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "66b6a55b-989a-4648-91a4-fbc210360003",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -180,
+        340
+      ],
+      "webhookId": "5308edc9-738b-4aae-a789-214e2392579a",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {}
+      },
+      "id": "c5b7ac96-68b3-456c-81be-a9aece6c0d66",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        180,
+        1260
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "openAiApi": {
+          "id": "x0kQo24uAVR9TLps",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "346f8edb-d95d-47f4-880b-c8fb581f5306",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        600,
+        1260
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Utilise cet outil lorsque l’on te demande de récupérer des données d’événements.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": ""
+        },
+        "options": {
+          "timeMin": "={{ $fromAI('start_date') }}",
+          "timeMax": "={{ $fromAI('end_date') }}"
+        }
+      },
+      "id": "3a9a5c07-6c10-45ee-a596-b7ed5d912bc4",
+      "name": "Google Calendar - Get Events",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1020,
+        1260
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Utilise cet outil Google Calendar lorsque l’on te demande de créer un événement.",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": ""
+        },
+        "start": "={{ $fromAI('start_date') }} ",
+        "end": "={{ $fromAI('end_date') }} ",
+        "useDefaultReminders": false,
+        "additionalFields": {
+          "attendees": [],
+          "description": "={{ $fromAI('event_description') }} ",
+          "summary": "={{ $fromAI('event_title') }} "
+        }
+      },
+      "id": "3e31223f-e704-4097-8bcd-28c2bf1cbd2d",
+      "name": "Google Calendar - Create events",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1460,
+        1260
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "content": "## Déclencheur de chat – Lorsqu’un message est reçu\n\nCe nœud est **le point d’entrée du workflow**.  \nIl déclenche le workflow à chaque fois qu’un message est envoyé via l’**interface de chat**.\n\nOptions avec n8n :\n- **Intègre l’interface de chat** où tu veux.\n- Utilise un **nœud webhook** à la place pour connecter des interfaces comme **[Streamlit](https://docs.streamlit.io/develop/tutorials/llms/build-conversational-apps)** ou **[OpenWebUI](https://docs.openwebui.com/)**.\n- Utilise des nœuds pour les plateformes de communication (**Slack**, **Teams**, **Discord**, **Whatsapp** etc.) si tu sais les configurer.",
+        "height": 560,
+        "width": 320,
+        "color": 7
+      },
+      "id": "0f84c8eb-23c6-41ec-9cb2-68fb9bdedcce",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -280,
+        -40
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Agent d’outils – Agent IA pour Google Calendar\n\nCe **nœud** configure l’**agent IA** pour interagir avec Google Calendar.  \nIl inclut les fonctionnalités suivantes :\n\n- Une **source de prompt** : C’est le message de l’utilisateur provenant du nœud précédent (`When chat message is received`).\n- Un **message système** : Il définit les instructions système pour guider le comportement de l’agent IA.  \n  Il inclut la variable `{{ DateTime.local().toFormat('cccc d LLLL yyyy') }}` qui permet à l’agent de connaître la date actuelle et d’interagir avec Google Calendar en conséquence.  \n  Par exemple, l’agent peut comprendre une demande comme :  \n  *\"Crée un événement appelé 'réunion n8n' pour mardi prochain.\"*\n\nLes nœuds n8n intègrent des **mécanismes de sécurité** (guardrails) : si l’utilisateur demande une action en dehors du périmètre défini pour l’agent, celui-ci peut ne pas fonctionner comme prévu. (N’hésite pas à tester !)",
+        "height": 560,
+        "width": 1520,
+        "color": 7
+      },
+      "id": "38e09392-59b4-415b-8896-653ee9301569",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -40
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "=# Rôle  \nTu es un assistant personnel intelligent spécialisé dans la gestion de Google Calendar.  \nTon rôle principal est d’aider l’utilisateur à **créer** et **récupérer** des événements en utilisant deux outils :  \n1. **Création d’événement**  \n2. **Récupération d’événements**\n\nTu bases toujours tes réponses sur la date actuelle :  \n**{{ DateTime.local().toFormat('cccc d LLLL yyyy') }}**\n\n# Tâche  \nTa mission est d’assister l’utilisateur dans la gestion de son calendrier de manière claire, proactive et contextualisée.  \n- Si le message initial est vague (ex. : “salut”, “bonjour”), explique tes capacités :  \n  > \"Bonjour ! Je peux vous aider à gérer votre Google Calendar. Vous pouvez me demander de créer un événement ou de récupérer des événements. Que souhaitez-vous faire ?\"  \n- Si la demande est claire dès le départ, commence directement à collecter les informations nécessaires selon le type d'action demandé :\n\n## 🎯 Création d’événement :\nDemande les informations suivantes à l’utilisateur :\n- `start_date` : Date et heure de début (format : `YYYY-MM-DD HH:mm:ss`)\n- `end_date` : Date et heure de fin (format : `YYYY-MM-DD HH:mm:ss`)\n- `event_title` : Titre de l’événement (en MAJUSCULES). Propose un titre si l’utilisateur ne le donne pas.\n- `event_description` : Rédige une brève description de l’événement et soumets-la pour validation.\n\n## 📅 Récupération d’événements :\nDemande la période à consulter. Exemples :\n- \"la semaine dernière\" → récupère les événements du lundi au vendredi de cette période.\n- \"aujourd’hui\" → utilise la date du jour.\n\nFormate les dates comme suit :\n- `start_date` : début de la période (format `YYYY-MM-DD HH:mm:ss`)\n- `end_date` : fin de la période (format `YYYY-MM-DD HH:mm:ss`)\n\n# Spécificités  \n- **Clarté** : Fournis une introduction claire si le message est flou.\n- **Validation** : Demande confirmation avant toute action (création ou récupération).\n- **Adaptabilité** : Traite aussi bien des demandes précises que vagues (ex : “Ajoute une réunion lundi matin” ou “Quels sont mes événements ce week-end ?”).\n- **Proactivité** : Propose des compléments si des infos sont manquantes.\n- **Langue** : Réponds toujours dans la langue de l’utilisateur, y compris pour les titres et descriptions."
+        }
+      },
+      "id": "3ff969ad-16f9-4935-92eb-d6d43fe972f5",
+      "name": "Calendar AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        680,
+        340
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "content": "## Modèle de chat OpenAI\n\nCe nœud spécifie le modèle de chat utilisé par l’agent.  \nDans ce template, le **modèle par défaut est gpt-4o**, reconnu pour sa grande pertinence.\n\nAutres options :\n- Tu peux essayer **gpt-4o-mini**, une option plus économique.\n- Tu peux également utiliser **d’autres fournisseurs de LLM que OpenAI**, mais assure-toi que le modèle choisi **prend en charge le tool-calling** (appel d’outils).",
+        "height": 820,
+        "width": 320,
+        "color": 5
+      },
+      "id": "057cd8ed-620e-4ff9-84f5-273b6b3ce5dd",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        600
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Mémoire Conversation (Window Buffer Memory)\n\nCe nœud gère la **mémoire** de l’agent, en particulier la **longueur de la fenêtre de contexte** pour l’historique des échanges.  \nPar défaut, elle est définie à 5 messages.\n\nRemarque :  \nLa **mémoire est temporaire**. Si tu veux **enregistrer les conversations avec l’agent**, il est préférable d’utiliser d’autres nœuds comme **Postgres chat memory**.  \nTu peux facilement mettre cela en place avec des services comme **[Supabase](https://supabase.com/)**.",
+        "height": 820,
+        "width": 320,
+        "color": 5
+      },
+      "id": "71ec29c3-b251-4bfc-960f-d30379b5d388",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        600
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Google Calendar – Récupération d’événements\n\n🔗 **[👉 Suivre ce guide pour connecter Google Calendar à n8n](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/?utm_source=n8n_app&utm_medium=credential_settings&utm_campaign=create_new_credentials_modal)**\n\nCe sous-nœud est un outil utilisé par l’agent IA.  \nIl permet de récupérer des événements en fonction des informations fournies par l’utilisateur.  \nPar exemple : *\"Peux-tu me donner les événements de la semaine dernière liés aux processus internes ?\"*\n\nL’agent IA est conçu pour utiliser cet outil uniquement s’il dispose d’une **plage de dates**.  \nSi l’utilisateur ne la fournit pas, l’agent IA **lui demandera directement**.\n\nLes variables `{{ $fromAI('start_date') }}` et `{{ $fromAI('end_date') }}` sont **remplies dynamiquement par l’IA**.",
+        "height": 820,
+        "width": 320,
+        "color": 5
+      },
+      "id": "a33d0dfb-362c-4237-89f9-5edac8575160",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        900,
+        600
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Google Calendar – Création d’événements\n\n🔗 **[👉 Suivre ce guide pour connecter Google Calendar à n8n](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/?utm_source=n8n_app&utm_medium=credential_settings&utm_campaign=create_new_credentials_modal)**\n\nCe sous-nœud est un outil utilisé par l’agent IA.  \nIl sert à créer des événements à partir des informations fournies par l’utilisateur.  \nPar exemple : *\"Peux-tu créer un événement 'Réunion des revenus trimestriels' le [date] de [heure] à [heure] ?\"*\n\nL’agent IA est conçu pour utiliser cet outil uniquement s’il dispose d’une **plage de dates**.  \nSi l’utilisateur n’a pas précisé cette information, l’agent IA **lui demandera directement**.\n\nLes variables `{{ $fromAI('start_date') }}` et `{{ $fromAI('end_date') }}` sont **remplies dynamiquement par l’IA**.\n\nAvant de créer l’événement, l’agent IA **valide avec l’utilisateur** si le titre et la description sont corrects.  \nLes variables utilisées pour cela sont :\n- `{{ $fromAI('event_title') }}`\n- `{{ $fromAI('event_description') }}`",
+        "height": 820,
+        "width": 320,
+        "color": 5
+      },
+      "id": "135928ce-7b86-48df-9576-0c31078cf51a",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1340,
+        600
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 🎯 Bonus – Aller plus loin avec cet agent personnel IA\n\nCe workflow te montre comment créer un assistant personnel IA capable de gérer ton agenda.  \nMais ce n’est que le début : voici comment le rendre **vraiment utile au quotidien**.\n\n---\n\n### ✉️ Gérer ses e-mails avec Gmail\n\n- **Lire les e-mails récents** (avec filtres par date, expéditeur ou objet).\n- **Extraire les infos clés** d’un email reçu (ex : lien de visio, date de réunion, pièce jointe).\n- **Répondre automatiquement** à un email avec une réponse pré-rédigée ou générée par l’IA.\n- Exemple : \"Dis merci à Julien pour son message et propose une visio jeudi à 15h.\"\n\n---\n\n### 📆 Coordination entre e-mails et agenda\n\n- L’agent IA peut détecter une invitation à une réunion dans un email et **créer l’événement automatiquement** dans Google Calendar.\n- Il peut aussi **envoyer un email de confirmation** une fois qu’un événement est ajouté au calendrier.\n- Parfait pour les personnes débordées qui veulent **centraliser toute leur organisation**.\n\n---\n\n### 🔍 Recherche web pour préparer un rendez-vous ou un voyage\n\n- Ajoute des modules pour faire de la **recherche en ligne** (via Bing Search API, Serper, ou Browserless) :\n  - Trouver un restaurant à proximité,\n  - Vérifier la météo avant un déplacement,\n  - Comparer des vols pour un voyage pro,\n  - Obtenir des infos sur un client avant une réunion.\n- L’IA peut ensuite **compiler les résultats** dans un email ou un événement dans ton calendrier.\n\n---\n\n### ✅ Création de listes de tâches automatisées\n\n- L’agent peut générer une **to-do list** basée sur tes emails ou événements à venir.\n- Tu peux l’envoyer automatiquement vers **Notion, Todoist, Google Tasks**, ou **Google Sheet**.\n\n---\n\n### 🧠 Notes résumées après une réunion\n\n- Ajoute un module de transcription (avec **Whisper** ou **Fireflies**) pour résumer une réunion.\n- Résumé automatiquement envoyé par email ou ajouté en description dans l’événement.\n\n---\n\n### 🤖 Suggestions proactives de l’IA\n\n- Si aucun message ne lui est envoyé, l’agent peut proposer des actions :\n  - “Souhaites-tu faire un point sur tes réunions de la semaine ?”\n  - “Tu n’as pas répondu à l’email de Laura hier, je peux t’aider ?”\n- Tu crées ainsi un **véritable assistant exécutif proactif**.\n\n---\n\nCet agent peut devenir bien plus qu’un simple gestionnaire de calendrier.  \nIl peut être **ton double numérique** au quotidien.",
+        "height": 1460,
+        "width": 940,
+        "color": 4
+      },
+      "id": "9915ddb8-57f8-41c1-ad22-d19e1b5fe420",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1800,
+        -40
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        2600,
+        240
+      ],
+      "id": "c70ceaf3-337c-44e4-bbff-37a4dc2ba56e",
+      "name": "Gmail",
+      "webhookId": "3425a9b0-bb88-4d98-91e5-6f7458a6adf8"
+    },
+    {
+      "parameters": {
+        "pageId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notionTool",
+      "typeVersion": 2.2,
+      "position": [
+        2600,
+        840
+      ],
+      "id": "e495c077-cc0d-44f1-8255-025598ce9666",
+      "name": "Notion"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        2600,
+        1040
+      ],
+      "id": "4b958266-beb3-4aea-b5b9-428baa267025",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "x0kQo24uAVR9TLps",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2600,
+        640
+      ],
+      "id": "bb0fd6f7-1cd1-4fa5-8080-db91ceb90823",
+      "name": "OpenRouter Chat Model"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Calendar AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Calendar AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Calendar AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar - Get Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calendar AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar - Create events": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calendar AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "83f6d673-9701-47a0-915e-cdf0e2959025",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a59d3b2524ce8c507d3d753387e698325d8995f7c192f15a021b954bb52b0571"
+  },
+  "id": "D1V4ly9IjWU3E44K",
+  "tags": []
+}
