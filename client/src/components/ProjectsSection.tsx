@@ -13,8 +13,30 @@ const saioBotImg = "/attached_assets/saio_bot_1753102661426.PNG";
 const sanzaImg = "/attached_assets/sanza_1753102661426.PNG";
 const sanzaCapImg = "/attached_assets/sanzaCap_1753102661427.PNG";
 const sanZAGImg = "/attached_assets/sanZAG_1753102661427.PNG";
+const sanzaImmo1 = "/attached_assets/sanza1_1753104973647.PNG";
+const sanzaImmo2 = "/attached_assets/sanza2_1753104973648.PNG";
+const sanzaImmo3 = "/attached_assets/sanza3_1753104973649.PNG";
+const sanzaImmo4 = "/attached_assets/sanza4_1753104973652.PNG";
+const sanzaImmo5 = "/attached_assets/sanza5_1753104973653.PNG";
+const sanzaImmo6 = "/attached_assets/sanza6_1753104973653.PNG";
+const sanzaImmo7 = "/attached_assets/sanza7_1753104973653.PNG";
+
+import { useState, useEffect } from 'react';
 
 export default function ProjectsSection() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const sanzaImmoImages = [sanzaImmo1, sanzaImmo2, sanzaImmo3, sanzaImmo4, sanzaImmo5, sanzaImmo6, sanzaImmo7];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => 
+        (prevIndex + 1) % sanzaImmoImages.length
+      );
+    }, 3000); // Change image every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [sanzaImmoImages.length]);
+  
   const projects = [
     {
       id: 1,
@@ -28,9 +50,10 @@ export default function ProjectsSection() {
       id: 2,
       title: "Sanza Immo - Version Immobilière",
       description: "Version spécialisée immobilière avec collecte de leads automatisée, gestion de visites et dashboard pour agences. Interface Webflow/Lovable.",
-      image: sanzaCapImg,
+      images: sanzaImmoImages,
       technologies: ["Webflow", "Lovable", "n8n", "Leads Management", "Dashboard"],
-      category: "Immobilier"
+      category: "Immobilier",
+      hasCarousel: true
     },
     {
       id: 3,
@@ -152,11 +175,51 @@ export default function ProjectsSection() {
               className="group relative bg-[#1A202C] rounded-xl overflow-hidden border border-gray-700 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
             >
               <div className="relative h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                {project.hasCarousel ? (
+                  <div className="relative w-full h-full">
+                    <img
+                      src={project.images[currentImageIndex]}
+                      alt={`${project.title} - Interface ${currentImageIndex + 1}`}
+                      className="w-full h-full object-cover transition-all duration-500"
+                    />
+                    <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1">
+                      {project.images.map((_, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => setCurrentImageIndex(idx)}
+                          className={`w-2 h-2 rounded-full transition-colors duration-300 ${
+                            idx === currentImageIndex ? 'bg-primary' : 'bg-white/50'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="absolute top-2 left-2 bg-black/70 text-white px-2 py-1 rounded text-xs">
+                      {currentImageIndex + 1} / {project.images.length}
+                    </div>
+                    <button
+                      onClick={() => setCurrentImageIndex((prev) => 
+                        prev === 0 ? project.images.length - 1 : prev - 1
+                      )}
+                      className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors duration-300"
+                    >
+                      <i className="fas fa-chevron-left text-sm"></i>
+                    </button>
+                    <button
+                      onClick={() => setCurrentImageIndex((prev) => 
+                        (prev + 1) % project.images.length
+                      )}
+                      className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors duration-300"
+                    >
+                      <i className="fas fa-chevron-right text-sm"></i>
+                    </button>
+                  </div>
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A202C] via-transparent to-transparent opacity-60"></div>
                 <div className="absolute top-4 right-4">
                   <span className="bg-primary/90 text-white px-3 py-1 rounded-full text-sm font-medium">
