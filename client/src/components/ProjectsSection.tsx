@@ -50,7 +50,8 @@ export default function ProjectsSection() {
       id: 2,
       title: "Sanza Immo - Version Immobilière",
       description: "Version spécialisée immobilière avec collecte de leads automatisée, gestion de visites et dashboard pour agences. Interface Webflow/Lovable.",
-      images: sanzaImmoImages,
+      image: sanzaImmo1, // Image principale pour la vue normale
+      images: sanzaImmoImages, // Array pour le carrousel
       technologies: ["Webflow", "Lovable", "n8n", "Leads Management", "Dashboard"],
       category: "Immobilier",
       hasCarousel: true
@@ -180,7 +181,7 @@ export default function ProjectsSection() {
                     <img
                       src={project.images[currentImageIndex]}
                       alt={`${project.title} - Interface ${currentImageIndex + 1}`}
-                      className="w-full h-full object-cover transition-all duration-500"
+                      className="w-full h-full object-cover transition-all duration-500 brightness-100"
                     />
                     <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1">
                       {project.images.map((_, idx) => (
@@ -217,10 +218,10 @@ export default function ProjectsSection() {
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 brightness-100"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1A202C] via-transparent to-transparent opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A202C]/80 via-transparent to-transparent"></div>
                 <div className="absolute top-4 right-4">
                   <span className="bg-primary/90 text-white px-3 py-1 rounded-full text-sm font-medium">
                     {project.category}
