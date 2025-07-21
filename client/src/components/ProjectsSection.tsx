@@ -1,121 +1,201 @@
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
-type Project = {
-  title: string;
-  category: string;
-  categoryClass: string;
-  description: string;
-  image: string;
-  hoverClass: string;
-  buttonClass: string;
-  technologies: string[];
-};
+const chatbotNathanImg = "/attached_assets/CHATBOT_NATHAN_1753102661422.PNG";
+const chatbotRagUploaderImg = "/attached_assets/Chatbot_RAG_UPLOADER_1753102661423.PNG";
+const docbotImg = "/attached_assets/docbotv1_1753102661423.PNG";
+const medibotImg = "/attached_assets/medibot_1753102661423.PNG";
+const nathanLinkedinBotImg = "/attached_assets/nathan_linkedin_bot_1753102661423.PNG";
+const prospectionNathanImg = "/attached_assets/Prospection Nathan_1753102661424.PNG";
+const prospectionNathanIaImg = "/attached_assets/prospection_nathan_IA_1753102661424.PNG";
+const rantoConceptionImg = "/attached_assets/Ranto_conception_1753102661424.PNG";
+const rantoLinkedin1000Img = "/attached_assets/ranto_linkedin1000_1753102661425.PNG";
+const reponseAutoMailImg = "/attached_assets/Repose_auto_mail_1753102661425.PNG";
+const saioImg = "/attached_assets/SAIO_1753102661426.PNG";
+const saioBotImg = "/attached_assets/saio_bot_1753102661426.PNG";
 
 export default function ProjectsSection() {
-  const [titleRef] = useScrollReveal<HTMLDivElement>();
-  const [projectsRef] = useScrollReveal<HTMLDivElement>();
-
-  const projects: Project[] = [
+  const projects = [
     {
-      title: "Respondent.ai",
-      category: "IA",
-      categoryClass: "bg-primary/20 text-primary",
-      description: "Plateforme d'interviews payantes alimentée par l'IA, permettant aux experts de monétiser leur temps et leurs connaissances.",
-      image: "https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?auto=format&fit=crop&q=80&w=800&h=400",
-      hoverClass: "group-hover:text-primary",
-      buttonClass: "text-primary hover:text-white hover:bg-primary/20",
-      technologies: ["GPT-4", "Supabase", "n8n"],
+      id: 1,
+      title: "ChatBot Nathan",
+      description: "Agent IA conversationnel avec mémoire persistante et base de connaissances intégrée pour un support client 24/7.",
+      image: chatbotNathanImg,
+      technologies: ["OpenAI", "n8n", "Supabase", "Telegram"],
+      category: "Chatbot IA"
     },
     {
-      title: "DocBot",
-      category: "Automatisation",
-      categoryClass: "bg-secondary/20 text-secondary",
-      description: "Assistant digital intelligent connecté à Supabase et à l'API Telegram pour l'automatisation de la gestion documentaire.",
-      image: "https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&q=80&w=800&h=400",
-      hoverClass: "group-hover:text-secondary",
-      buttonClass: "text-secondary hover:text-white hover:bg-secondary/20",
-      technologies: ["Telegram API", "Supabase", "Claude"],
+      id: 2,
+      title: "RAG Document Uploader",
+      description: "Système de traitement de documents automatisé avec Google Drive et Supabase Vector Store pour l'IA contextuelle.",
+      image: chatbotRagUploaderImg,
+      technologies: ["Google Drive", "Supabase Vector", "RAG", "OpenAI"],
+      category: "Traitement de Documents"
     },
     {
-      title: "ISTIA Web Platform",
-      category: "Éducation",
-      categoryClass: "bg-accent/20 text-accent",
-      description: "Plateforme complète avec système d'admissions assisté par IA, cours en ligne et chatbot intelligent pour étudiants.",
-      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800&h=400",
-      hoverClass: "group-hover:text-accent",
-      buttonClass: "text-accent hover:text-white hover:bg-accent/20",
-      technologies: ["Gemini", "JavaScript", "Replit"],
+      id: 3,
+      title: "DocBot Médical",
+      description: "Assistant médical intelligent pour la gestion des dossiers patients et praticiens via Telegram.",
+      image: docbotImg,
+      technologies: ["Telegram", "n8n", "Base de données", "IA Médicale"],
+      category: "Santé"
     },
+    {
+      id: 4,
+      title: "MediBot - Assistant Médical",
+      description: "Agent IA spécialisé en médecine chinoise avec gestion des rendez-vous et recommandations de praticiens.",
+      image: medibotImg,
+      technologies: ["Telegram", "PostgreSQL", "OpenAI", "n8n"],
+      category: "Santé"
+    },
+    {
+      id: 5,
+      title: "Bot LinkedIn Nathan",
+      description: "Automatisation complète de publications LinkedIn avec génération de contenu IA et programmation de posts.",
+      image: nathanLinkedinBotImg,
+      technologies: ["LinkedIn API", "OpenAI", "Telegram", "Automation"],
+      category: "Marketing Digital"
+    },
+    {
+      id: 6,
+      title: "Prospection Nathan",
+      description: "Agent de prospection B2B automatisé avec scraping Google Maps et envoi d'emails personnalisés.",
+      image: prospectionNathanImg,
+      technologies: ["Google Maps", "Gmail", "Telegram", "Automation"],
+      category: "Prospection B2B"
+    },
+    {
+      id: 7,
+      title: "Prospection IA Avancée",
+      description: "Système de prospection intelligent avec analyse de leads et génération automatique de contenus personnalisés.",
+      image: prospectionNathanIaImg,
+      technologies: ["OpenAI", "Scraping", "Gmail", "Analytics"],
+      category: "Prospection B2B"
+    },
+    {
+      id: 8,
+      title: "Ranto - Conception Workflow",
+      description: "Workflow automatisé pour la capture et traitement de leads avec intégration Google Sheets et calendrier.",
+      image: rantoConceptionImg,
+      technologies: ["Google Sheets", "Calendar", "Webhook", "Automation"],
+      category: "Gestion de Leads"
+    },
+    {
+      id: 9,
+      title: "Ranto LinkedIn 1000",
+      description: "Système d'analyse et recherche LinkedIn avec outils de prospection et d'engagement automatisés.",
+      image: rantoLinkedin1000Img,
+      technologies: ["LinkedIn", "Analytics", "Automation", "n8n"],
+      category: "Marketing Digital"
+    },
+    {
+      id: 10,
+      title: "Réponse Auto Mail",
+      description: "Agent de réponse automatique aux emails avec analyse du contenu et génération de réponses personnalisées.",
+      image: reponseAutoMailImg,
+      technologies: ["Gmail", "OpenAI", "n8n", "NLP"],
+      category: "Automatisation Email"
+    },
+    {
+      id: 11,
+      title: "SAIO - Assistant Prospection",
+      description: "Système d'automatisation intelligent pour la prospection avec stockage de leads et suivi des interactions.",
+      image: saioImg,
+      technologies: ["Telegram", "OpenAI", "Database", "Automation"],
+      category: "Prospection B2B"
+    },
+    {
+      id: 12,
+      title: "SAIO Bot - Version Webhook",
+      description: "Version webhook du système SAIO avec intégration multi-plateformes et gestion avancée des workflows.",
+      image: saioBotImg,
+      technologies: ["Webhook", "OpenAI", "Multi-platform", "n8n"],
+      category: "Automatisation"
+    }
   ];
 
-  const scrollToContact = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const contactSection = document.querySelector("#contact");
-    if (contactSection) {
-      window.scrollTo({
-        top: contactSection.getBoundingClientRect().top + window.scrollY - 80,
-        behavior: "smooth",
-      });
-    }
-  };
+  const categories = ["Tous", "Chatbot IA", "Prospection B2B", "Santé", "Marketing Digital", "Automatisation", "Traitement de Documents", "Gestion de Leads", "Automatisation Email"];
 
   return (
-    <section id="projets" className="py-20 bg-[#171923]">
-      <div className="container mx-auto px-4 md:px-6">
-        <div ref={titleRef} className="text-center mb-16 reveal">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4 inline-block relative gradient-border">
-            Projets récents
+    <section id="projets" className="py-20 bg-[#0F172A]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-6 inline-block relative gradient-border">
+            Mes Projets IA
           </h2>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            Découvrez comment j'ai aidé des entreprises à transformer leurs opérations grâce à l'intelligence artificielle.
+            Découvrez mes réalisations en automatisation et intelligence artificielle. 
+            Chaque projet représente une solution concrète pour optimiser les processus métier de mes clients.
           </p>
         </div>
 
-        <div ref={projectsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
-          {projects.map((project, index) => (
-            <div 
-              key={index} 
-              className="bg-[#1A202C] rounded-xl overflow-hidden shadow-lg border border-gray-700/50 hover:border-primary/50 transition-all duration-300 group hover:transform hover:scale-[1.02]"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project) => (
+            <div
+              key={project.id}
+              className="group relative bg-[#1A202C] rounded-xl overflow-hidden border border-gray-700 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
             >
-              <div className="h-52 overflow-hidden relative">
+              <div className="relative h-48 overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1A202C] to-transparent"></div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex justify-between items-center mb-3">
-                  <h3 className={`text-xl font-bold font-montserrat text-white ${project.hoverClass} transition-colors duration-300`}>
-                    {project.title}
-                  </h3>
-                  <span className={`${project.categoryClass} px-2 py-1 rounded-md text-xs font-medium`}>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A202C] via-transparent to-transparent opacity-60"></div>
+                <div className="absolute top-4 right-4">
+                  <span className="bg-primary/90 text-white px-3 py-1 rounded-full text-sm font-medium">
                     {project.category}
                   </span>
                 </div>
-
-                <p className="text-gray-300 mb-4">{project.description}</p>
-
+              </div>
+              
+              <div className="p-6">
+                <h3 className="text-xl font-semibold font-montserrat mb-3 text-white group-hover:text-primary transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-gray-300 mb-4 text-sm leading-relaxed">
+                  {project.description}
+                </p>
+                
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech, techIdx) => (
-                    <span key={techIdx} className="bg-[#171923] text-gray-400 px-2 py-1 rounded text-xs">
+                  {project.technologies.map((tech, index) => (
+                    <span
+                      key={index}
+                      className="bg-accent/10 text-accent px-2 py-1 rounded-md text-xs font-medium border border-accent/20"
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
-
-                <a
-                  href="#contact"
-                  onClick={scrollToContact}
-                  className={`inline-block ${project.buttonClass} py-2 px-4 rounded-lg transition-colors duration-300 text-sm font-medium`}
-                >
-                  En savoir plus <i className="fas fa-arrow-right ml-1"></i>
-                </a>
+                
+                <div className="flex items-center justify-between">
+                  <span className="text-primary font-medium text-sm">
+                    Projet n8n
+                  </span>
+                  <div className="flex items-center text-gray-400 text-sm">
+                    <i className="fas fa-eye mr-1"></i>
+                    Voir détails
+                  </div>
+                </div>
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <div className="bg-[#1A202C] p-8 rounded-xl border border-gray-700">
+            <h3 className="text-2xl font-bold font-montserrat mb-4 text-white">
+              Besoin d'une solution sur mesure ?
+            </h3>
+            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
+              Ces projets ne sont qu'un aperçu de mes capacités. Je peux créer des agents IA personnalisés 
+              pour automatiser vos processus métier spécifiques.
+            </p>
+            <a
+              href="#contact"
+              className="inline-flex items-center bg-gradient-to-r from-primary to-accent hover:from-primary/80 hover:to-accent/80 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105"
+            >
+              <i className="fas fa-rocket mr-2"></i>
+              Démarrer un projet
+            </a>
+          </div>
         </div>
       </div>
     </section>
