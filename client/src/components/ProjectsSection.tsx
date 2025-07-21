@@ -1,25 +1,26 @@
-const chatbotNathanImg = "/attached_assets/CHATBOT_NATHAN_1753102661422.PNG";
-const chatbotRagUploaderImg = "/attached_assets/Chatbot_RAG_UPLOADER_1753102661423.PNG";
-const docbotImg = "/attached_assets/docbotv1_1753102661423.PNG";
-const medibotImg = "/attached_assets/medibot_1753102661423.PNG";
-const nathanLinkedinBotImg = "/attached_assets/nathan_linkedin_bot_1753102661423.PNG";
-const prospectionNathanImg = "/attached_assets/Prospection Nathan_1753102661424.PNG";
-const prospectionNathanIaImg = "/attached_assets/prospection_nathan_IA_1753102661424.PNG";
-const rantoConceptionImg = "/attached_assets/Ranto_conception_1753102661424.PNG";
-const rantoLinkedin1000Img = "/attached_assets/ranto_linkedin1000_1753102661425.PNG";
-const reponseAutoMailImg = "/attached_assets/Repose_auto_mail_1753102661425.PNG";
-const saioImg = "/attached_assets/SAIO_1753102661426.PNG";
-const saioBotImg = "/attached_assets/saio_bot_1753102661426.PNG";
-const sanzaImg = "/attached_assets/sanza_1753102661426.PNG";
-const sanzaCapImg = "/attached_assets/sanzaCap_1753102661427.PNG";
-const sanZAGImg = "/attached_assets/sanZAG_1753102661427.PNG";
-const sanzaImmo1 = "/attached_assets/sanza1_1753104973647.PNG";
-const sanzaImmo2 = "/attached_assets/sanza2_1753104973648.PNG";
-const sanzaImmo3 = "/attached_assets/sanza3_1753104973649.PNG";
-const sanzaImmo4 = "/attached_assets/sanza4_1753104973652.PNG";
-const sanzaImmo5 = "/attached_assets/sanza5_1753104973653.PNG";
-const sanzaImmo6 = "/attached_assets/sanza6_1753104973653.PNG";
-const sanzaImmo7 = "/attached_assets/sanza7_1753104973653.PNG";
+// Image assets
+const chatbotNathanImg = "/assets/CHATBOT_NATHAN_1753102661422.PNG";
+const chatbotRagUploaderImg = "/assets/Chatbot_RAG_UPLOADER_1753102661423.PNG";
+const docbotImg = "/assets/docbotv1_1753102661423.PNG";
+const medibotImg = "/assets/medibot_1753102661423.PNG";
+const nathanLinkedinBotImg = "/assets/nathan_linkedin_bot_1753102661423.PNG";
+const prospectionNathanImg = "/assets/Prospection Nathan_1753102661424.PNG";
+const prospectionNathanIaImg = "/assets/prospection_nathan_IA_1753102661424.PNG";
+const rantoConceptionImg = "/assets/Ranto_conception_1753102661424.PNG";
+const rantoLinkedin1000Img = "/assets/ranto_linkedin1000_1753102661425.PNG";
+const reponseAutoMailImg = "/assets/Repose_auto_mail_1753102661425.PNG";
+const saioImg = "/assets/SAIO_1753102661426.PNG";
+const saioBotImg = "/assets/saio_bot_1753102661426.PNG";
+const sanzaImg = "/assets/sanza_1753102661426.PNG";
+const sanzaCapImg = "/assets/sanzaCap_1753102661427.PNG";
+const sanZAGImg = "/assets/sanZAG_1753102661427.PNG";
+const sanzaImmo1 = "/assets/sanza1_1753104973647.PNG";
+const sanzaImmo2 = "/assets/sanza2_1753104973648.PNG";
+const sanzaImmo3 = "/assets/sanza3_1753104973649.PNG";
+const sanzaImmo4 = "/assets/sanza4_1753104973652.PNG";
+const sanzaImmo5 = "/assets/sanza5_1753104973653.PNG";
+const sanzaImmo6 = "/assets/sanza6_1753104973653.PNG";
+const sanzaImmo7 = "/assets/sanza7_1753104973653.PNG";
 
 import { useState, useEffect } from 'react';
 
