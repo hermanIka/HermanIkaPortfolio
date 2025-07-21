@@ -10,11 +10,30 @@ const rantoLinkedin1000Img = "/attached_assets/ranto_linkedin1000_1753102661425.
 const reponseAutoMailImg = "/attached_assets/Repose_auto_mail_1753102661425.PNG";
 const saioImg = "/attached_assets/SAIO_1753102661426.PNG";
 const saioBotImg = "/attached_assets/saio_bot_1753102661426.PNG";
+const sanzaImg = "/attached_assets/sanza_1753102661426.PNG";
+const sanzaCapImg = "/attached_assets/sanzaCap_1753102661427.PNG";
+const sanZAGImg = "/attached_assets/sanZAG_1753102661427.PNG";
 
 export default function ProjectsSection() {
   const projects = [
     {
       id: 1,
+      title: "Sanza - Plateforme FinTech",
+      description: "Solution complète de trading et gestion financière automatisée avec algorithmes IA pour l'analyse de marché et la prise de décision.",
+      image: sanzaImg,
+      technologies: ["n8n", "API Trading", "IA Financière", "Webhooks"],
+      category: "FinTech"
+    },
+    {
+      id: 2,
+      title: "SanzaCap - Gestion de Capital",
+      description: "Système avancé de gestion de portefeuille avec automatisation des stratégies d'investissement et monitoring en temps réel.",
+      image: sanzaCapImg,
+      technologies: ["n8n", "API Marchés", "Analytics", "Notifications"],
+      category: "FinTech"
+    },
+    {
+      id: 3,
       title: "ChatBot Nathan",
       description: "Agent IA conversationnel avec mémoire persistante et base de connaissances intégrée pour un support client 24/7.",
       image: chatbotNathanImg,
@@ -22,7 +41,7 @@ export default function ProjectsSection() {
       category: "Chatbot IA"
     },
     {
-      id: 2,
+      id: 4,
       title: "RAG Document Uploader",
       description: "Système de traitement de documents automatisé avec Google Drive et Supabase Vector Store pour l'IA contextuelle.",
       image: chatbotRagUploaderImg,
@@ -30,7 +49,7 @@ export default function ProjectsSection() {
       category: "Traitement de Documents"
     },
     {
-      id: 3,
+      id: 5,
       title: "DocBot Médical",
       description: "Assistant médical intelligent pour la gestion des dossiers patients et praticiens via Telegram.",
       image: docbotImg,
@@ -38,7 +57,7 @@ export default function ProjectsSection() {
       category: "Santé"
     },
     {
-      id: 4,
+      id: 6,
       title: "MediBot - Assistant Médical",
       description: "Agent IA spécialisé en médecine chinoise avec gestion des rendez-vous et recommandations de praticiens.",
       image: medibotImg,
@@ -46,7 +65,7 @@ export default function ProjectsSection() {
       category: "Santé"
     },
     {
-      id: 5,
+      id: 7,
       title: "Bot LinkedIn Nathan",
       description: "Automatisation complète de publications LinkedIn avec génération de contenu IA et programmation de posts.",
       image: nathanLinkedinBotImg,
@@ -54,7 +73,7 @@ export default function ProjectsSection() {
       category: "Marketing Digital"
     },
     {
-      id: 6,
+      id: 8,
       title: "Prospection Nathan",
       description: "Agent de prospection B2B automatisé avec scraping Google Maps et envoi d'emails personnalisés.",
       image: prospectionNathanImg,
@@ -62,7 +81,7 @@ export default function ProjectsSection() {
       category: "Prospection B2B"
     },
     {
-      id: 7,
+      id: 9,
       title: "Prospection IA Avancée",
       description: "Système de prospection intelligent avec analyse de leads et génération automatique de contenus personnalisés.",
       image: prospectionNathanIaImg,
@@ -70,7 +89,7 @@ export default function ProjectsSection() {
       category: "Prospection B2B"
     },
     {
-      id: 8,
+      id: 10,
       title: "Ranto - Conception Workflow",
       description: "Workflow automatisé pour la capture et traitement de leads avec intégration Google Sheets et calendrier.",
       image: rantoConceptionImg,
@@ -78,7 +97,7 @@ export default function ProjectsSection() {
       category: "Gestion de Leads"
     },
     {
-      id: 9,
+      id: 11,
       title: "Ranto LinkedIn 1000",
       description: "Système d'analyse et recherche LinkedIn avec outils de prospection et d'engagement automatisés.",
       image: rantoLinkedin1000Img,
@@ -86,7 +105,7 @@ export default function ProjectsSection() {
       category: "Marketing Digital"
     },
     {
-      id: 10,
+      id: 12,
       title: "Réponse Auto Mail",
       description: "Agent de réponse automatique aux emails avec analyse du contenu et génération de réponses personnalisées.",
       image: reponseAutoMailImg,
@@ -94,7 +113,7 @@ export default function ProjectsSection() {
       category: "Automatisation Email"
     },
     {
-      id: 11,
+      id: 13,
       title: "SAIO - Assistant Prospection",
       description: "Système d'automatisation intelligent pour la prospection avec stockage de leads et suivi des interactions.",
       image: saioImg,
@@ -102,7 +121,7 @@ export default function ProjectsSection() {
       category: "Prospection B2B"
     },
     {
-      id: 12,
+      id: 14,
       title: "SAIO Bot - Version Webhook",
       description: "Version webhook du système SAIO avec intégration multi-plateformes et gestion avancée des workflows.",
       image: saioBotImg,
@@ -111,7 +130,7 @@ export default function ProjectsSection() {
     }
   ];
 
-  const categories = ["Tous", "Chatbot IA", "Prospection B2B", "Santé", "Marketing Digital", "Automatisation", "Traitement de Documents", "Gestion de Leads", "Automatisation Email"];
+  const categories = ["Tous", "FinTech", "Chatbot IA", "Prospection B2B", "Santé", "Marketing Digital", "Automatisation", "Traitement de Documents", "Gestion de Leads", "Automatisation Email"];
 
   return (
     <section id="projets" className="py-20 bg-[#0F172A]">
@@ -147,52 +166,52 @@ export default function ProjectsSection() {
               </div>
               
               <div className="p-6">
-                <h3 className="text-xl font-semibold font-montserrat mb-3 text-white group-hover:text-primary transition-colors">
+                <h3 className="text-xl font-bold font-montserrat mb-3 text-white group-hover:text-primary transition-colors duration-300">
                   {project.title}
                 </h3>
-                <p className="text-gray-300 mb-4 text-sm leading-relaxed">
+                <p className="text-gray-300 text-sm mb-4 leading-relaxed">
                   {project.description}
                 </p>
                 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech, index) => (
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech, techIdx) => (
                     <span
-                      key={index}
+                      key={techIdx}
                       className="bg-accent/10 text-accent px-2 py-1 rounded-md text-xs font-medium border border-accent/20"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-primary font-medium text-sm">
-                    Projet n8n
-                  </span>
-                  <div className="flex items-center text-gray-400 text-sm">
-                    <i className="fas fa-eye mr-1"></i>
-                    Voir détails
-                  </div>
-                </div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="text-center mt-16">
           <div className="bg-[#1A202C] p-8 rounded-xl border border-gray-700">
             <h3 className="text-2xl font-bold font-montserrat mb-4 text-white">
-              Besoin d'une solution sur mesure ?
+              Intéressé par mes solutions ?
             </h3>
             <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Ces projets ne sont qu'un aperçu de mes capacités. Je peux créer des agents IA personnalisés 
-              pour automatiser vos processus métier spécifiques.
+              Ces projets ne sont qu'un aperçu de mes capacités. Contactez-moi pour discuter 
+              de vos besoins spécifiques en automatisation et intelligence artificielle.
             </p>
             <a
               href="#contact"
               className="inline-flex items-center bg-gradient-to-r from-primary to-accent hover:from-primary/80 hover:to-accent/80 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                const contactSection = document.querySelector("#contact");
+                if (contactSection) {
+                  window.scrollTo({
+                    top: contactSection.getBoundingClientRect().top + window.scrollY - 80,
+                    behavior: "smooth",
+                  });
+                }
+              }}
             >
-              <i className="fas fa-rocket mr-2"></i>
+              <i className="fas fa-paper-plane mr-2"></i>
               Démarrer un projet
             </a>
           </div>
